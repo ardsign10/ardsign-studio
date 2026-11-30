@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="ARDSign Studio — jasa desain & bangun interior (design & build) untuk rumah, apartemen, kantor, dan ruang komersial. Paket borongan mulai Rp2,8 jt/m². Jakarta & Jabodetabek, proyek besar luar kota termasuk Jayapura." />
+    <link rel="icon" href="data:," />
+    <title>ARDSign Studio — Desain & Bangun Interior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #faf6f0;
+        --bg-soft: #f1e9dd;
+        --surface: #ffffff;
+        --ink: #221a12;
+        --ink-2: #5c5044;
+        --line: #e2d7c6;
+        --brass: #a97e2f;
+        --brass-strong: #8a641f;
+        --brass-soft: #efe3cb;
+        --dark: #1c150e;
+        --dark-2: #2a2013;
+        --on-dark: #f4ecdd;
+        --on-dark-2: #cbbc9f;
+        --wa: #1faa55;
+        --wa-dark: #128c46;
+        --shadow: 0 18px 40px rgba(60, 42, 12, 0.14);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161009;
+          --bg-soft: #1f180e;
+          --surface: #241b10;
+          --ink: #f2e9d8;
+          --ink-2: #c4b49a;
+          --line: #3a2d1a;
+          --brass: #d3a94f;
+          --brass-strong: #e6c26a;
+          --brass-soft: #33270f;
+          --dark: #0f0a05;
+          --dark-2: #1d1509;
+          --on-dark: #f4ecdd;
+          --on-dark-2: #cbbc9f;
+          --shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      h1, h2, h3, .serif { font-family: "Marcellus", Georgia, serif; font-weight: 400; line-height: 1.15; margin: 0; }
+      p { margin: 0; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+      section { padding: 4.5rem 0; }
+      .kicker {
+        font-size: 0.78rem; font-weight: 800; letter-spacing: 0.22em;
+        text-transform: uppercase; color: var(--brass); margin-bottom: 0.9rem;
+      }
+      .sec-head { max-width: 44rem; margin-bottom: 2.6rem; }
+      .sec-head h2 { font-size: clamp(1.9rem, 4.5vw, 2.9rem); margin-bottom: 0.8rem; }
+      .sec-head p { color: var(--ink-2); font-size: 1.05rem; }
+
+      /* ---------- Header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 60;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav { display: flex; align-items: center; gap: 1.5rem; padding: 0.7rem 0; }
+      .brand { text-decoration: none; display: inline-flex; align-items: center; line-height: 1; margin-right: auto; }
+      .brand img { height: 3rem; width: auto; }
+      .brand .logo-light { display: none; }
+      @media (prefers-color-scheme: dark) {
+        .brand .logo-dark { display: none; }
+        .brand .logo-light { display: block; }
+      }
+      .nav-links { display: none; gap: 1.6rem; }
+      .nav-links a { text-decoration: none; font-weight: 600; font-size: 0.95rem; color: var(--ink-2); padding: 0.5rem 0; }
+      .nav-links a:hover { color: var(--brass); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+        text-decoration: none; font-weight: 700; font-size: 0.98rem;
+        padding: 0.72rem 1.5rem; border-radius: 999px; border: 1px solid transparent;
+        cursor: pointer; transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+        min-height: 2.75rem;
+      }
+      .btn:active { transform: scale(0.97); }
+      .btn-wa { background: var(--wa); color: #fff; }
+      .btn-wa:hover { background: var(--wa-dark); }
+      .btn-brass { background: var(--brass); color: #fff; }
+      .btn-brass:hover { background: var(--brass-strong); }
+      .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+      .btn-ghost:hover { border-color: var(--brass); color: var(--brass); }
+      .btn-light { background: #fff; color: #221a12; }
+      .nav .btn { padding: 0.6rem 1.2rem; }
+      .burger {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 2.75rem; height: 2.75rem; border-radius: 10px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+      }
+      .mobile-menu { display: none; border-top: 1px solid var(--line); padding: 0.6rem 0 1rem; }
+      .mobile-menu.open { display: block; }
+      .mobile-menu a { display: block; padding: 0.65rem 0.2rem; text-decoration: none; font-weight: 600; color: var(--ink); min-height: 2.75rem; }
+      @media (min-width: 900px) {
+        .nav-links { display: flex; }
+        .burger { display: none; }
+        .mobile-menu { display: none !important; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; padding: 0; background: var(--dark); }
+      .hero-media { position: relative; min-height: min(88vh, 760px); display: flex; align-items: flex-end; }
+      .hero-media img.bg {
+        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      }
+      .hero-media::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(16,11,5,0.42) 0%, rgba(16,11,5,0.08) 38%, rgba(16,11,5,0.82) 100%);
+      }
+      .hero-inner { position: relative; z-index: 2; padding: 6.5rem 0 3.2rem; color: var(--on-dark); width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+      .hero .tag {
+        display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.24em;
+        text-transform: uppercase; color: #e9cd8a; border: 1px solid rgba(233,205,138,0.55);
+        padding: 0.45rem 0.9rem; border-radius: 999px; margin-bottom: 1.4rem;
+        background: rgba(16,11,5,0.35);
+      }
+      .hero h1 { font-size: clamp(2.6rem, 7.5vw, 4.9rem); max-width: 12ch; }
+      .hero h1 em { font-style: normal; color: #e9cd8a; }
+      .hero .lead { margin-top: 1.2rem; font-size: clamp(1.02rem, 2.4vw, 1.25rem); color: #eadfc8; max-width: 38rem; }
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+      .hero-stats {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+        background: rgba(244,236,221,0.22); border: 1px solid rgba(244,236,221,0.22);
+        border-radius: var(--radius); overflow: hidden; margin-top: 2.8rem; max-width: 62rem;
+      }
+      .hero-stats div { background: rgba(22,15,7,0.72); padding: 1rem 1.2rem; }
+      .hero-stats b { display: block; font-family: "Marcellus", Georgia, serif; font-size: 1.35rem; color: #e9cd8a; font-weight: 400; }
+      .hero-stats span { font-size: 0.86rem; color: var(--on-dark-2); }
+      @media (min-width: 760px) { .hero-stats { grid-template-columns: repeat(4, 1fr); } }
+
+      /* ---------- Layanan ---------- */
+      .svc-grid { display: grid; gap: 0; border-top: 1px solid var(--line); }
+      .svc {
+        display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.4rem 1.1rem;
+        padding: 1.6rem 0; border-bottom: 1px solid var(--line); align-items: start;
+      }
+      .svc .num { font-family: "Marcellus", Georgia, serif; font-size: 1.5rem; color: var(--brass); padding-top: 0.15rem; }
+      .svc h3 { font-size: 1.45rem; margin-bottom: 0.4rem; }
+      .svc p { color: var(--ink-2); max-width: 46rem; }
+      .svc .price { margin-top: 0.55rem; font-weight: 800; color: var(--brass-strong); font-size: 0.95rem; }
+      @media (min-width: 860px) {
+        .svc-grid { grid-template-columns: 1fr 1fr; column-gap: 3.5rem; }
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2.4rem; }
+      .chips span {
+        border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+        padding: 0.55rem 1.05rem; font-weight: 600; font-size: 0.92rem;
+      }
+      .chips span b { color: var(--brass); font-weight: 800; }
+
+      /* ---------- Portofolio ---------- */
+      .porto { background: var(--bg-soft); }
+      .filters { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.8rem; }
+      .filters button {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+        border-radius: 999px; padding: 0.55rem 1.15rem; font-weight: 700; font-size: 0.92rem;
+        cursor: pointer; font-family: inherit; min-height: 2.6rem;
+      }
+      .filters button.active { background: var(--dark); color: var(--on-dark); border-color: var(--dark); }
+      .gallery { display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .gallery { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1020px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+      .shot {
+        position: relative; border-radius: var(--radius); overflow: hidden; cursor: zoom-in;
+        border: 0; padding: 0; background: none; text-align: left; width: 100%;
+        aspect-ratio: 4 / 3; box-shadow: var(--shadow);
+      }
+      .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+      .shot:hover img { transform: scale(1.045); }
+      .shot figcaption {
+        position: absolute; left: 0; right: 0; bottom: 0; padding: 2.2rem 1.1rem 0.95rem;
+        background: linear-gradient(180deg, transparent, rgba(14,9,4,0.82));
+        color: #f7efdf;
+      }
+      .shot figcaption b { display: block; font-family: "Marcellus", Georgia, serif; font-weight: 400; font-size: 1.12rem; }
+      .shot figcaption span { font-size: 0.85rem; color: #d8c9a8; }
+      .shot.hide { display: none; }
+      .projects-line { margin-top: 2.2rem; color: var(--ink-2); font-size: 0.98rem; }
+      .projects-line b { color: var(--ink); }
+
+      /* ---------- Proyek Pilihan ---------- */
+      .proj-grid { display: grid; gap: 1.2rem; }
+      @media (min-width: 700px) { .proj-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1020px) { .proj-grid { grid-template-columns: repeat(3, 1fr); } }
+      .proj { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+      .proj img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+      .proj-body { padding: 1.3rem 1.4rem 1.5rem; }
+      .proj-type { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); margin-bottom: 0.45rem; }
+      .proj h3 { font-size: 1.5rem; margin-bottom: 0.45rem; }
+      .proj-body p:last-child { color: var(--ink-2); font-size: 0.95rem; }
+
+      /* ---------- Harga ---------- */
+      .tiers { display: grid; gap: 1.2rem; }
+      @media (min-width: 920px) { .tiers { grid-template-columns: repeat(3, 1fr); align-items: stretch; } }
+      .tier {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+        padding: 1.9rem 1.7rem; display: flex; flex-direction: column;
+      }
+      .tier.featured { background: var(--dark); color: var(--on-dark); border-color: var(--dark); position: relative; }
+      .tier .t-name { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); }
+      .tier .t-price { font-family: "Marcellus", Georgia, serif; font-size: 2.5rem; margin: 0.7rem 0 0.1rem; }
+      .tier .t-price small { font-size: 1rem; color: var(--ink-2); font-family: "Manrope", sans-serif; }
+      .tier.featured .t-price small { color: var(--on-dark-2); }
+      .tier .t-desc { color: var(--ink-2); font-size: 0.95rem; margin-bottom: 1.2rem; }
+      .tier.featured .t-desc { color: var(--on-dark-2); }
+      .tier ul { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: 0.55rem; font-size: 0.96rem; }
+      .tier li { display: flex; gap: 0.6rem; align-items: flex-start; }
+      .tier li::before { content: "—"; color: var(--brass); font-weight: 800; }
+      .tier .btn { margin-top: auto; }
+      .tier .flag {
+        position: absolute; top: -0.85rem; right: 1.4rem; background: var(--brass); color: #fff;
+        font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 0.4rem 0.85rem; border-radius: 999px;
+      }
+      .pay-note {
+        margin-top: 1.6rem; border: 1px dashed var(--brass); border-radius: var(--radius);
+        padding: 1.1rem 1.3rem; background: var(--brass-soft); font-size: 0.97rem;
+      }
+      .pay-note b { color: var(--brass-strong); }
+      @media (prefers-color-scheme: dark) { .pay-note { color: var(--ink); } }
+
+      /* ---------- Kalkulator ---------- */
+      .calc {
+        margin-top: 2.6rem; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 18px; padding: 1.9rem 1.7rem; box-shadow: var(--shadow);
+      }
+      .calc h3 { font-size: 1.55rem; margin-bottom: 0.4rem; }
+      .calc > p { color: var(--ink-2); margin-bottom: 1.4rem; max-width: 40rem; }
+      .calc-grid { display: grid; gap: 1rem; }
+      @media (min-width: 760px) { .calc-grid { grid-template-columns: 1fr 1fr 1.2fr; align-items: end; } }
+      .field label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 0.4rem; }
+      .field input, .field select {
+        width: 100%; padding: 0.7rem 0.9rem; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--bg); color: var(--ink); font: inherit; font-size: 1rem; min-height: 3rem;
+      }
+      .calc-out {
+        background: var(--bg-soft); border-radius: 12px; padding: 1rem 1.2rem;
+      }
+      .calc-out span { font-size: 0.85rem; color: var(--ink-2); display: block; }
+      .calc-out b { font-family: "Marcellus", Georgia, serif; font-weight: 400; font-size: 1.65rem; color: var(--brass-strong); }
+      .calc .btn { margin-top: 1.2rem; }
+
+      /* ---------- Proses ---------- */
+      .steps { display: grid; gap: 1.1rem; }
+      @media (min-width: 700px) { .steps { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1080px) { .steps { grid-template-columns: repeat(5, 1fr); } }
+      .step { border-top: 3px solid var(--brass); padding-top: 1rem; }
+      .step .n { font-family: "Marcellus", Georgia, serif; font-size: 2rem; color: var(--brass); display: block; margin-bottom: 0.3rem; }
+      .step h3 { font-size: 1.18rem; margin-bottom: 0.4rem; }
+      .step p { color: var(--ink-2); font-size: 0.94rem; }
+
+      /* ---------- Tentang ---------- */
+      .about { background: var(--dark); color: var(--on-dark); }
+      .about-grid { display: grid; gap: 2.2rem; align-items: center; }
+      @media (min-width: 900px) { .about-grid { grid-template-columns: 1.05fr 1fr; } }
+      .about img { border-radius: 18px; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+      .about h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); margin-bottom: 1rem; }
+      .about p { color: var(--on-dark-2); margin-bottom: 1rem; }
+      .about p b { color: var(--on-dark); }
+      .about .kicker { color: #e9cd8a; }
+
+      /* ---------- FAQ ---------- */
+      .faq-list { display: grid; gap: 0.8rem; max-width: 52rem; }
+      details {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 0.4rem 1.3rem;
+      }
+      summary { cursor: pointer; font-weight: 700; padding: 0.85rem 0; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 3rem; }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: "+"; font-size: 1.4rem; color: var(--brass); font-weight: 400; }
+      details[open ] summary::after { content: "–"; }
+      details p { color: var(--ink-2); padding: 0 0 1.1rem; }
+
+      /* ---------- Kontak ---------- */
+      .contact { background: var(--bg-soft); }
+      .contact-grid { display: grid; gap: 1.1rem; }
+      @media (min-width: 820px) { .contact-grid { grid-template-columns: repeat(3, 1fr); } }
+      .c-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 1.6rem 1.5rem; text-decoration: none; display: block;
+      }
+      .c-card:hover { border-color: var(--brass); }
+      .c-card .c-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); margin-bottom: 0.5rem; }
+      .c-card .c-value { font-family: "Marcellus", Georgia, serif; font-size: 1.35rem; word-break: break-word; }
+      .c-card .c-note { color: var(--ink-2); font-size: 0.92rem; margin-top: 0.35rem; }
+      .big-cta { text-align: center; margin-top: 3rem; }
+      .big-cta h3 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: 0.7rem; }
+      .big-cta p { color: var(--ink-2); margin-bottom: 1.5rem; }
+
+      footer { background: var(--dark); color: var(--on-dark-2); padding: 2.6rem 0 2rem; }
+      .foot { display: flex; flex-wrap: wrap; gap: 1.2rem 2.5rem; justify-content: space-between; align-items: flex-start; }
+      .foot .brand img { height: 3.4rem; }
+      .foot nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+      .foot nav a { text-decoration: none; padding: 0.45rem 0; min-height: 2rem; display: inline-block; }
+      .foot nav a:hover { color: #e9cd8a; }
+      .foot small { display: block; margin-top: 1.8rem; font-size: 0.85rem; }
+
+      /* ---------- Simulasi Ruangan ---------- */
+      .sim { background: var(--bg-soft); }
+      .sim-layout { display: grid; gap: 1.4rem; }
+      @media (min-width: 980px) { .sim-layout { grid-template-columns: 1.55fr 1fr; align-items: start; } }
+      .sim-stage-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+      .sim-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #241a0e; }
+      .sim-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter 0.5s ease; }
+      .sim-layer { opacity: 0; transition: opacity 0.45s ease, filter 0.5s ease; }
+      .sim-layer.base, .sim-layer.on { opacity: 1; }
+      .sim-fx { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.45s ease, background 0.45s ease; }
+      .sim-fx-light { z-index: 4; }
+      .sim-badge {
+        position: absolute; left: 0.9rem; bottom: 0.9rem; z-index: 6; max-width: calc(100% - 1.8rem);
+        background: rgba(18, 12, 5, 0.74); color: #f4ecdd; font-size: 0.78rem; font-weight: 700;
+        letter-spacing: 0.03em; padding: 0.42rem 0.85rem; border-radius: 999px;
+      }
+      .sim-summary { padding: 1.1rem 1.3rem 1.35rem; border-top: 1px solid var(--line); display: grid; gap: 0.9rem; justify-items: start; }
+      .sim-summary p { color: var(--ink-2); font-size: 0.97rem; }
+      .sim-summary p b { color: var(--ink); }
+      .sim-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem 1.4rem 0.5rem; }
+      .sim-group { margin-bottom: 1.35rem; }
+      .sim-group h4 { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
+      .sim-rooms, .sim-styles, .sim-mats { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .sim-rooms button, .sim-styles button, .sim-mats button, .seg button {
+        border: 1px solid var(--line); background: var(--bg); color: var(--ink-2);
+        border-radius: 999px; padding: 0.5rem 0.95rem; font: inherit; font-weight: 700;
+        font-size: 0.88rem; cursor: pointer; min-height: 2.5rem;
+      }
+      .sim-mats button { font-size: 0.84rem; padding: 0.45rem 0.85rem; }
+      .sim-rooms button.active, .sim-styles button.active, .sim-mats button.active, .seg button.active { background: var(--dark); color: var(--on-dark); border-color: var(--dark); }
+      .sim-note { font-size: 0.86rem; color: var(--ink-2); margin-top: 0.4rem; }
+      .swatches { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+      .swatches button {
+        width: 2.5rem; height: 2.5rem; min-height: 2.5rem; border-radius: 50%;
+        border: 2px solid var(--line); cursor: pointer; padding: 0;
+      }
+      .swatches button.active { border-color: var(--brass); box-shadow: 0 0 0 3px var(--brass-soft); }
+      .sim-pick { font-size: 0.88rem; color: var(--ink-2); margin-top: 0.45rem; }
+      .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .seg button { border: 0; border-radius: 0; }
+
+      /* ---------- Floating WA & Lightbox ---------- */
+      .wa-float {
+        position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 70;
+        width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--wa);
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 12px 28px rgba(0,0,0,0.3); text-decoration: none;
+      }
+      .wa-float:hover { background: var(--wa-dark); }
+      .wa-float svg { width: 1.8rem; height: 1.8rem; fill: #fff; }
+      .lightbox {
+        position: fixed; inset: 0; z-index: 90; background: rgba(10, 6, 2, 0.94);
+        display: none; align-items: center; justify-content: center; padding: 1.2rem;
+      }
+      .lightbox.open { display: flex; }
+      .lightbox figure { max-width: 1100px; width: 100%; margin: 0; }
+      .lightbox img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: 10px; }
+      .lightbox figcaption { color: #f2e7cf; text-align: center; margin-top: 0.9rem; font-family: "Marcellus", Georgia, serif; font-size: 1.15rem; }
+      .lb-btn {
+        position: absolute; width: 3rem; height: 3rem; border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.08);
+        color: #fff; font-size: 1.3rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      }
+      .lb-close { top: 1rem; right: 1rem; }
+      .lb-prev { left: 0.7rem; top: 50%; transform: translateY(-50%); }
+      .lb-next { right: 0.7rem; top: 50%; transform: translateY(-50%); }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .shot img { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#atas" aria-label="ARDSign Studio">
+          <img class="logo-dark" src="assets/img-796d8a6c31ac.png" alt="Logo ARDSign Studio" width="1400" height="572" />
+          <img class="logo-light" src="assets/img-d323969d1422.png" alt="" aria-hidden="true" width="1400" height="572" />
+        </a>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="#layanan">Layanan</a>
+          <a href="#proyek">Proyek</a>
+          <a href="#portofolio">Portofolio</a>
+          <a href="#simulasi">Simulasi</a>
+          <a href="#harga">Paket Harga</a>
+          <a href="#proses">Proses</a>
+          <a href="#faq">FAQ</a>
+          <a href="#kontak">Kontak</a>
+        </nav>
+        <a class="btn btn-wa" href="https://wa.me/6287808874544?text=Halo%20ARDSign%20Studio%2C%20saya%20mau%20konsultasi%20interior." target="_blank" rel="noopener">WhatsApp</a>
+        <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+      <div class="wrap mobile-menu" id="mobileMenu">
+        <a href="#layanan">Layanan</a>
+        <a href="#proyek">Proyek Pilihan</a>
+        <a href="#portofolio">Portofolio</a>
+        <a href="#simulasi">Simulasi Ruangan</a>
+        <a href="#harga">Paket Harga</a>
+        <a href="#proses">Proses Kerja</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+    </header>
+
+    <main id="atas">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-media">
+          <img class="bg" src="assets/img-e3f25f138baf.jpg" alt="Kamar tidur utama mewah dengan dinding panel marmer, tempat tidur berlapis kain abu-abu, sofa putih, dan tirai cokelat — desain ARDSign Studio" />
+          <div class="hero-inner">
+            <span class="tag">Desain &amp; Bangun Interior</span>
+            <h1>We Design, <em>We Build.</em></h1>
+            <p class="lead">ARDSign Studio merancang sekaligus membangun interior rumah tinggal, apartemen, kantor, dan ruang komersial — dari konsep desain sampai serah terima, dengan RAB transparan dan garansi pengerjaan.</p>
+            <div class="hero-cta">
+              <a class="btn btn-wa" href="https://wa.me/6287808874544?text=Halo%20ARDSign%20Studio%2C%20saya%20mau%20konsultasi%20interior." target="_blank" rel="noopener">Konsultasi via WhatsApp</a>
+              <a class="btn btn-light" href="#portofolio">Lihat Portofolio</a>
+            </div>
+            <div class="hero-stats">
+              <div><b>Mulai Rp2,8 jt/m²</b><span>Paket borongan design &amp; build</span></div>
+              <div><b>Gratis</b><span>Konsultasi &amp; estimasi awal</span></div>
+              <div><b>50 · 30 · 20</b><span>Skema pembayaran bertahap</span></div>
+              <div><b>6 Bulan</b><span>Garansi pengerjaan</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYANAN -->
+      <section id="layanan">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Layanan</p>
+            <h2>Semuanya bisa — dari satu ruangan sampai satu gedung</h2>
+            <p>Satu tim untuk desain dan pengerjaan, jadi hasil akhir sesuai gambar yang Anda setujui sejak awal.</p>
+          </div>
+          <div class="svc-grid">
+            <article class="svc">
+              <span class="num">01</span>
+              <div>
+                <h3>Design &amp; Build</h3>
+                <p>Paket lengkap desain sekaligus pembangunan interior. Anda cukup menyetujui desain dan RAB — kami yang mengerjakan sampai siap huni.</p>
+                <p class="price">Mulai Rp2,8 jt/m²</p>
+              </div>
+            </article>
+            <article class="svc">
+              <span class="num">02</span>
+              <div>
+                <h3>Renovasi Interior</h3>
+                <p>Peremajaan total atau sebagian untuk hunian dan ruang usaha yang sudah berjalan — kamar, ruang keluarga, dapur, kamar mandi, sampai ruang meeting.</p>
+                <p class="price">Survei &amp; penawaran menyesuaikan lokasi</p>
+              </div>
+            </article>
+            <article class="svc">
+              <span class="num">03</span>
+              <div>
+                <h3>Virtual Staging</h3>
+                <p>Ruangan kosong diisi furnitur secara digital agar listing properti tampil menarik dan lebih cepat terjual.</p>
+                <p class="price">Paket mulai dari 3 view</p>
+              </div>
+            </article>
+            <article class="svc">
+              <span class="num">04</span>
+              <div>
+                <h3>Paket Borongan Developer &amp; Hotel</h3>
+                <p>Interior borongan untuk show unit, rumah contoh, perumahan skala besar, dan renovasi kamar hotel — dikerjakan bertahap per unit atau per lantai.</p>
+                <p class="price">Harga volume khusus proyek besar</p>
+              </div>
+            </article>
+            <article class="svc">
+              <span class="num">05</span>
+              <div>
+                <h3>Furniture Custom &amp; Kitchen Set</h3>
+                <p>Wardrobe, panel TV, kitchen set, meja konsol, dan built-in furniture lain dibuat mengikuti ukuran dan gaya ruangan Anda.</p>
+                <p class="price">Termasuk dalam paket design &amp; build</p>
+              </div>
+            </article>
+          </div>
+          <div class="chips" aria-label="Jenis proyek yang dikerjakan">
+            <span><b>✓</b> Rumah Tinggal</span>
+            <span><b>✓</b> Apartemen</span>
+            <span><b>✓</b> Kantor</span>
+            <span><b>✓</b> Kafe &amp; Komersial</span>
+            <span><b>✓</b> Hotel &amp; Show Unit</span>
+            <span><b>✓</b> Kos Premium</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROYEK PILIHAN -->
+      <section id="proyek" style="padding-bottom: 0.5rem;">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Proyek Pilihan</p>
+            <h2>Proyek-proyek dari company profile kami</h2>
+            <p>Enam proyek yang terdokumentasi dalam company profile ARDSign Studio — residensial premium dan kantor, dirancang dan dibangun oleh tim kami.</p>
+          </div>
+          <div class="proj-grid">
+            <article class="proj">
+              <img src="assets/img-215cfc9f91f2.jpg" alt="Ruang makan dan ruang keluarga proyek Citra 6 dengan meja marmer panjang, lampu gantung emas, dan sofa abu" loading="lazy" />
+              <div class="proj-body">
+                <p class="proj-type">Residensial · Modern Tropical Luxury</p>
+                <h3>Citra 6</h3>
+                <p>Residence H3-20 — ruang makan &amp; ruang keluarga menyatu, dapur modern, dan dua kamar tidur suite mewah dengan aksen marmer dan emas.</p>
+              </div>
+            </article>
+            <article class="proj">
+              <img src="assets/img-797fef3c6716.jpg" alt="Ruang keluarga proyek Greenlake dengan dinding TV marmer, rak display ber-LED, dan piano hitam" loading="lazy" />
+              <div class="proj-body">
+                <p class="proj-type">Residensial · Modern Classical</p>
+                <h3>Greenlake</h3>
+                <p>Ruang keluarga klasik modern dengan dinding TV marmer dan piano lounge, dapur &amp; ruang makan, kamar tidur, dan kamar anak bertema dunia imajinasi.</p>
+              </div>
+            </article>
+            <article class="proj">
+              <img src="assets/img-8eab6c38b06a.jpg" alt="Ruang keluarga proyek Daan Mogot dengan dinding TV kayu hangat dan rak display kaca ber-LED" loading="lazy" />
+              <div class="proj-body">
+                <p class="proj-type">Residensial &amp; Kantor</p>
+                <h3>Daan Mogot</h3>
+                <p>Hunian lengkap — ruang keluarga, ruang makan, kamar utama, dapur, hingga area kolam — plus kantor modern: ruang meeting, workspace terbuka, ruang eksekutif, dan area kolaboratif.</p>
+              </div>
+            </article>
+            <article class="proj">
+              <img src="assets/img-057cfdc8e445.jpg" alt="Ruang makan proyek Casa Jardin dengan dinding slat kayu, meja marmer, dan kursi hijau" loading="lazy" />
+              <div class="proj-body">
+                <p class="proj-type">Residensial · Modern Open-Plan</p>
+                <h3>Casa Jardin</h3>
+                <p>Interior open-plan modern — ruang makan &amp; ruang keluarga menyatu dengan dinding fitur TV marmer, dilengkapi kamar tidur modern.</p>
+              </div>
+            </article>
+            <article class="proj">
+              <img src="assets/img-1ab77ba1ce00.jpg" alt="Ruang keluarga proyek Cilangkap dengan dinding TV panel kayu dan rak terbuka" loading="lazy" />
+              <div class="proj-body">
+                <p class="proj-type">Residensial · Modern Living</p>
+                <h3>Cilangkap</h3>
+                <p>Ruang keluarga modern dengan dinding TV panel kayu bernuansa hangat dan kamar tidur modern yang tenang.</p>
+              </div>
+            </article>
+            <article class="proj">
+              <img src="assets/img-311bbc6e359f.jpg" alt="Kamar tidur utama proyek Alam Sutera dengan panel headboard berlapis dan meja rias built-in" loading="lazy" />
+              <div class="proj-body">
+                <p class="proj-type">Residensial · Master Bedroom</p>
+                <h3>Alam Sutera</h3>
+                <p>Kamar tidur utama modern — panel headboard berlapis dengan pencahayaan hangat, wardrobe &amp; meja rias built-in, dan dinding TV marmer.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTOFOLIO -->
+      <section class="porto" id="portofolio">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Portofolio</p>
+            <h2>Hasil desain &amp; proyek kami</h2>
+            <p>Dari render 3D sampai foto proyek asli yang sudah kami kerjakan — hunian, kantor, restoran, dan furniture custom. Klik foto untuk melihat lebih besar.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter portofolio">
+            <button type="button" class="active" data-filter="semua">Semua</button>
+            <button type="button" data-filter="keluarga">Ruang Keluarga &amp; TV</button>
+            <button type="button" data-filter="tidur">Kamar Tidur</button>
+            <button type="button" data-filter="makan">Ruang Makan</button>
+            <button type="button" data-filter="dapur">Dapur</button>
+            <button type="button" data-filter="foyer">Foyer</button>
+            <button type="button" data-filter="kantor">Kantor</button>
+            <button type="button" data-filter="komersial">Restoran &amp; Komersial</button>
+            <button type="button" data-filter="furniture">Furniture Custom</button>
+            <button type="button" data-filter="hunian">Hunian</button>
+          </div>
+          <div class="gallery" id="gallery">
+            <button type="button" class="shot" data-cat="tidur" data-title="Kamar Tidur Utama — Headboard Marmer">
+              <img src="assets/img-e0654b0f703b.jpg" alt="Kamar tidur utama mewah dengan headboard marmer" loading="lazy" />
+              <figcaption><b>Kamar Tidur Utama</b><span>Headboard marmer</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="foyer" data-title="Foyer — Konsol Marmer &amp; Panel Kayu Gelap">
+              <img src="assets/img-2286c8f455ff.jpg" alt="Foyer dengan konsol marmer, cermin besar, dan panel kayu gelap beraksen emas" loading="lazy" />
+              <figcaption><b>Foyer</b><span>Konsol marmer &amp; panel kayu gelap</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="makan" data-title="Ruang Makan — Meja Marmer &amp; Lampu Cincin Emas">
+              <img src="assets/img-7efb477388c7.jpg" alt="Ruang makan dengan meja marmer, lampu gantung cincin emas, dan dinding TV kayu" loading="lazy" />
+              <figcaption><b>Ruang Makan</b><span>Meja marmer &amp; lampu cincin emas</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="tidur" data-title="Kamar Tidur — Wardrobe Kayu &amp; Aksen Emas">
+              <img src="assets/img-92c10dc48ad7.jpg" alt="Kamar tidur dengan wardrobe kayu penuh, headboard marmer, dan aksen emas" loading="lazy" />
+              <figcaption><b>Kamar Tidur</b><span>Wardrobe kayu &amp; aksen emas</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="tidur" data-title="Kamar Tidur — Dinding TV Kayu Hangat">
+              <img src="assets/img-f83223203c81.jpg" alt="Kamar tidur modern dengan dinding fitur TV kayu hangat" loading="lazy" />
+              <figcaption><b>Kamar Tidur</b><span>Dinding TV kayu hangat</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="makan" data-title="Ruang Makan — Slat Kayu &amp; Meja Marmer">
+              <img src="assets/img-2af12bacd731.jpg" alt="Ruang makan dengan dinding slat kayu dan meja makan marmer" loading="lazy" />
+              <figcaption><b>Ruang Makan</b><span>Dinding slat kayu &amp; meja marmer</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="tidur" data-title="Kamar Tidur — Panel Kayu &amp; Marmer">
+              <img src="assets/img-f439cfa41c88.jpg" alt="Kamar tidur elegan dengan panel kayu dan marmer" loading="lazy" />
+              <figcaption><b>Kamar Tidur</b><span>Panel kayu &amp; marmer</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="dapur" data-title="Citra 6 — Dapur Modern Marmer &amp; Emas">
+              <img src="assets/img-f79af9b49aa6.jpg" alt="Dapur modern proyek Citra 6 dengan island marmer hitam, kabinet sage, dan aksen emas" loading="lazy" />
+              <figcaption><b>Citra 6 — Dapur Modern</b><span>Island marmer &amp; aksen emas · Company profile</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="tidur" data-title="Greenlake — Kamar Anak Pastel">
+              <img src="assets/img-7a425ffb13e9.jpg" alt="Kamar anak proyek Greenlake bernuansa pastel dengan mural awan, rak buku ber-LED, dan meja belajar" loading="lazy" />
+              <figcaption><b>Greenlake — Kamar Anak</b><span>Pastel, mural &amp; area belajar · Company profile</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Daan Mogot — Area Meeting Kantor">
+              <img src="assets/img-d656ba52ec46.jpg" alt="Area meeting kantor proyek Daan Mogot dengan partisi kaca, meja kayu, dan plafon kayu" loading="lazy" />
+              <figcaption><b>Daan Mogot — Kantor</b><span>Area meeting &amp; partisi kaca · Company profile</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Resepsionis Kantor — Meja &amp; Dinding Marmer">
+              <img src="assets/img-f26c60cd1d8a.jpg" alt="Meja resepsionis marmer dengan dinding marmer bookmatch dan bunga anggrek" loading="lazy" />
+              <figcaption><b>Resepsionis Kantor</b><span>Meja &amp; dinding marmer · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Lobi Kantor — Panel Kayu">
+              <img src="assets/img-f7319a352d2e.jpg" alt="Lobi kantor luas dengan panel dinding kayu dan lampu aksen hangat" loading="lazy" />
+              <figcaption><b>Lobi Kantor</b><span>Panel kayu &amp; pencahayaan hangat · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Koridor Kantor — Panel Kayu Melengkung">
+              <img src="assets/img-97f62feffa9e.jpg" alt="Koridor kantor dengan panel kayu melengkung dan petunjuk arah area wellness" loading="lazy" />
+              <figcaption><b>Koridor Kantor</b><span>Panel kayu melengkung · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Area Loker Kantor — Aksen Kuning &amp; Biru">
+              <img src="assets/img-c76a05c3dc5d.jpg" alt="Deretan loker kantor putih dengan aksen pintu kuning dan biru" loading="lazy" />
+              <figcaption><b>Area Loker Kantor</b><span>Loker aksen kuning &amp; biru · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Ruang Meeting — Dinding Aksen Kuning &amp; Biru">
+              <img src="assets/img-c04986d399f0.jpg" alt="Ruang meeting kecil dengan dinding aksen kuning dan biru, whiteboard, dan TV" loading="lazy" />
+              <figcaption><b>Ruang Meeting</b><span>Dinding aksen kuning &amp; biru · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Ruang Meeting Besar — Meja Rapat Panjang">
+              <img src="assets/img-952fc4ce452b.jpg" alt="Ruang meeting besar dengan meja rapat panjang dan kursi berjajar" loading="lazy" />
+              <figcaption><b>Ruang Meeting Besar</b><span>Meja rapat panjang · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Ruang Direktur — Plafon Slat Kayu">
+              <img src="assets/img-3429cef52556.jpg" alt="Ruang direktur dengan plafon slat kayu, kabinet hitam, dan pencahayaan LED hangat" loading="lazy" />
+              <figcaption><b>Ruang Direktur</b><span>Plafon slat kayu &amp; kabinet LED · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Ruang Santai Kantor — Sofa &amp; Jendela Kota">
+              <img src="assets/img-02ab476560f5.jpg" alt="Ruang santai kantor dengan sofa abu dan jendela besar menghadap kota" loading="lazy" />
+              <figcaption><b>Ruang Santai Kantor</b><span>Sofa &amp; jendela kota · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Ruang Kerja Terbuka — Meja Bersama">
+              <img src="assets/img-28ca551c5181.jpg" alt="Ruang kerja terbuka dengan meja kerja panjang bersama dan kabinet kayu" loading="lazy" />
+              <figcaption><b>Ruang Kerja Terbuka</b><span>Meja kerja bersama · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Ruang Meeting Eksekutif — Plafon Baffle">
+              <img src="assets/img-92c9821344ad.jpg" alt="Ruang meeting eksekutif dengan plafon baffle, meja marmer panjang, dan rangkaian bunga" loading="lazy" />
+              <figcaption><b>Ruang Meeting Eksekutif</b><span>Plafon baffle &amp; meja marmer · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Ruang Meeting — Panel Kayu &amp; TV">
+              <img src="assets/img-4e19c5c7f641.jpg" alt="Ruang meeting berdinding panel kayu dengan TV dan meja marmer" loading="lazy" />
+              <figcaption><b>Ruang Meeting</b><span>Panel kayu &amp; TV · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Ruang Kerja — Rak Display LED">
+              <img src="assets/img-55221ae117d0.jpg" alt="Ruang kerja dengan rak display berpencahayaan LED dan meja kerja panjang" loading="lazy" />
+              <figcaption><b>Ruang Kerja &amp; Display</b><span>Rak display ber-LED · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Kantor Industrial — Plafon Ekspos">
+              <img src="assets/img-bada8dc9a418.jpg" alt="Kantor gaya industrial dengan plafon ekspos, lantai kayu herringbone, dan dinding hijau" loading="lazy" />
+              <figcaption><b>Kantor Industrial</b><span>Plafon ekspos &amp; lantai herringbone · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="kantor" data-title="Resepsionis Kantor — Marmer Hitam &amp; Panel Kayu">
+              <img src="assets/img-bbc64a895e18.jpg" alt="Area resepsionis dengan dinding panel kayu, plafon kayu, dan meja marmer hitam" loading="lazy" />
+              <figcaption><b>Resepsionis Kantor</b><span>Panel kayu &amp; meja marmer hitam · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="komersial" data-title="Ruang Makan Privat Restoran — Meja Marmer">
+              <img src="assets/img-ca1759928b1b.jpg" alt="Ruang makan privat restoran dengan meja marmer panjang dan lampu gantung geometris" loading="lazy" />
+              <figcaption><b>Ruang Makan Privat</b><span>Meja marmer &amp; lampu geometris · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="komersial" data-title="Interior Restoran — Partisi Kayu">
+              <img src="assets/img-9c7eedfb3879.jpg" alt="Interior restoran dengan partisi kayu, plafon gelap, dan lampu gantung dekoratif" loading="lazy" />
+              <figcaption><b>Interior Restoran</b><span>Partisi kayu &amp; plafon gelap · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="komersial" data-title="Ruang Makan Privat — Meja Kayu">
+              <img src="assets/img-3cad43b60012.jpg" alt="Ruang makan privat kecil dengan meja kayu dan lampu gantung geometris" loading="lazy" />
+              <figcaption><b>Ruang Makan Privat</b><span>Meja kayu &amp; lampu gantung · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="komersial" data-title="Ruang Serbaguna — Meja Kayu Panjang">
+              <img src="assets/img-bbab51445880.jpg" alt="Ruang serbaguna dengan meja kayu panjang, partisi slat, dan lampu gantung" loading="lazy" />
+              <figcaption><b>Ruang Serbaguna</b><span>Meja kayu panjang 12 kursi · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="furniture" data-title="Kabinet Built-in — Kayu &amp; Keramik Hijau">
+              <img src="assets/img-9c5e6e08f6f3.jpg" alt="Kabinet built-in kayu muda dengan dinding keramik hijau dan laci penyimpanan" loading="lazy" />
+              <figcaption><b>Kabinet Built-in</b><span>Kabinet kayu &amp; keramik hijau · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="furniture" data-title="Lemari Arsip — Rangka Kayu">
+              <img src="assets/img-d71bb3cfd116.jpg" alt="Lemari arsip kayu dengan kabinet kaca putih di tengahnya" loading="lazy" />
+              <figcaption><b>Lemari Arsip</b><span>Rangka kayu &amp; kabinet kaca · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="furniture" data-title="Rak Display — Pencahayaan LED">
+              <img src="assets/img-edf2411a43b8.jpg" alt="Rak display kayu muda dengan pencahayaan LED dan laci penyimpanan" loading="lazy" />
+              <figcaption><b>Rak Display</b><span>Rak &amp; laci berpencahayaan LED · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="furniture" data-title="Walk-in Wardrobe — Kayu Muda">
+              <img src="assets/img-ca1f76cf362d.jpg" alt="Walk-in wardrobe terbuka dengan gantungan, laci, dan rak kayu muda" loading="lazy" />
+              <figcaption><b>Walk-in Wardrobe</b><span>Wardrobe terbuka kayu muda · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="furniture" data-title="Partisi Laser-Cut — Pola Sisik">
+              <img src="assets/img-5be5905034dd.jpg" alt="Partisi laser-cut dekoratif berpola sisik dengan pencahayaan latar" loading="lazy" />
+              <figcaption><b>Partisi Laser-Cut</b><span>Panel dekoratif pola sisik · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="furniture" data-title="Meja Kerja Built-in — Rak Gantung">
+              <img src="assets/img-70bc7082a384.jpg" alt="Meja kerja built-in dengan rak gantung dan laci kayu muda" loading="lazy" />
+              <figcaption><b>Meja Kerja Built-in</b><span>Meja &amp; rak gantung kayu · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="furniture" data-title="Unit Rak &amp; Kabinet — Kayu &amp; Putih">
+              <img src="assets/img-0880c4ba5289.jpg" alt="Unit rak dan kabinet besar kombinasi finishing kayu dan putih" loading="lazy" />
+              <figcaption><b>Unit Rak &amp; Kabinet</b><span>Kombinasi kayu &amp; putih · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="furniture" data-title="Panel Display Pegboard — Bangku Penyimpanan">
+              <img src="assets/img-2d126ca5cc84.jpg" alt="Panel display pegboard abu dengan bangku penyimpanan dan rak samping" loading="lazy" />
+              <figcaption><b>Panel Display Pegboard</b><span>Pegboard &amp; bangku penyimpanan · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="hunian" data-title="Mezzanine Apartemen — Loft Besi">
+              <img src="assets/img-f0cadce7070e.jpg" alt="Mezzanine apartemen dengan railing besi dan lantai kayu" loading="lazy" />
+              <figcaption><b>Mezzanine Apartemen</b><span>Loft besi &amp; lantai kayu · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="hunian" data-title="Ruang Wardrobe Cermin — Lantai Marmer">
+              <img src="assets/img-c5a8aad48212.jpg" alt="Ruang wardrobe berdinding cermin penuh dengan lantai marmer" loading="lazy" />
+              <figcaption><b>Ruang Wardrobe Cermin</b><span>Dinding cermin &amp; lantai marmer · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="hunian" data-title="Kamar Mandi Utama — Wastafel Marmer">
+              <img src="assets/img-778fc9f805ea.jpg" alt="Kamar mandi utama dengan wastafel marmer, cermin besar, dan laci gagang emas" loading="lazy" />
+              <figcaption><b>Kamar Mandi Utama</b><span>Wastafel marmer &amp; laci emas · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="tidur" data-title="Kamar Tidur — Wardrobe Cermin Geser">
+              <img src="assets/img-a3f2b44bb41f.jpg" alt="Kamar tidur dengan wardrobe pintu cermin geser dan panel ukir hitam" loading="lazy" />
+              <figcaption><b>Kamar Tidur</b><span>Wardrobe cermin geser · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="tidur" data-title="Kamar Tidur Anak — Dua Tempat Tidur">
+              <img src="assets/img-d4bc963a4e78.jpg" alt="Kamar tidur anak dengan dua tempat tidur dan headboard panel abu berlapis" loading="lazy" />
+              <figcaption><b>Kamar Tidur Anak</b><span>Dua tempat tidur &amp; headboard panel · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="tidur" data-title="Meja Rias Built-in — Putih &amp; Cermin">
+              <img src="assets/img-357bc5b1560e.jpg" alt="Meja rias built-in putih dengan cermin dan rak terbuka" loading="lazy" />
+              <figcaption><b>Meja Rias Built-in</b><span>Meja rias &amp; rak putih · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="keluarga" data-title="Ruang Keluarga — Lantai Marmer &amp; Cove Light">
+              <img src="assets/img-a51fafba67eb.jpg" alt="Ruang keluarga dengan lantai marmer mengilap, plafon cove light, dan dapur built-in" loading="lazy" />
+              <figcaption><b>Ruang Keluarga</b><span>Lantai marmer &amp; plafon cove light · Foto proyek</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="makan" data-title="Ruang Makan &amp; Dapur — Putih Modern">
+              <img src="assets/img-f1a743b18de1.jpg" alt="Render 3D ruang makan dan dapur putih dengan lukisan kereta di dinding" loading="lazy" />
+              <figcaption><b>Ruang Makan &amp; Dapur</b><span>Dapur putih modern · Render 3D</span></figcaption>
+            </button>
+            <button type="button" class="shot" data-cat="foyer" data-title="Niche Dekoratif — Panel Dinding Krem">
+              <img src="assets/img-1d38eeb94f82.jpg" alt="Niche dekoratif dengan panel dinding krem, ambalan kayu, dan tanaman hijau" loading="lazy" />
+              <figcaption><b>Niche Dekoratif</b><span>Panel dinding &amp; tanaman aksen · Foto proyek</span></figcaption>
+            </button>
+          </div>
+          <p class="projects-line">Proyek dalam company profile kami: <b>Citra 6</b> · <b>Greenlake</b> · <b>Daan Mogot</b> · <b>Casa Jardin</b> · <b>Cilangkap</b> · <b>Alam Sutera</b>. Proyek pilihan lainnya dapat dilihat di Instagram kami: <b>The Smith</b> · <b>Paddington</b> · <b>Banjar Wijaya</b> — ikuti <a href="https://www.instagram.com/ardsign.studio" target="_blank" rel="noopener" style="color: var(--brass-strong); font-weight: 700;">@ardsign.studio</a>.</p>
+        </div>
+      </section>
+
+      <!-- SIMULASI RUANGAN -->
+      <section class="sim" id="simulasi">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Simulasi Ruangan</p>
+            <h2>Coba dulu di layar — untuk semua ruangan</h2>
+            <p>Pratinjaunya memakai foto dan render fotorealistik proyek asli kami — bukan ilustrasi. Pilih ruangannya, lalu tentukan materialnya satu per satu secara spesifik: finishing dinding, material lantai, pelapis sofa, finishing kayu &amp; kabinet, sampai material meja dan countertop. Material yang sudah punya <b>foto varian asli</b> langsung mengganti foto ruangannya — permukaan dinding, lantai, furnitur, sampai kabinetnya benar-benar berubah di dalam foto, bukan lapisan warna tipis di atasnya. Sekarang sudah ada <b>200 kombinasi foto asli</b> yang tersebar di semua ruangan dan semua kategori — finishing dinding, lantai, pelapis sofa, finishing kayu &amp; kabinet, dan countertop. Hampir semua pilihan material kini langsung mengganti fotonya, termasuk kelima gaya preset: memilih gaya akan mengarahkan Anda ke kombinasi material yang sebagian besar sudah tampil sebagai foto asli. Pilihan material yang belum punya foto varian tetap tercatat lengkap di ringkasan di bawah foto dan ikut terkirim saat Anda meminta desain seperti ini. Kalau sudah ketemu kombinasi yang Anda suka, kirim ke kami — biar kami yang wujudkan.</p>
+          </div>
+          <div class="sim-layout">
+            <div class="sim-stage-card">
+              <div class="sim-stage" id="simStage" data-light="siang">
+                <img class="sim-photo sim-layer base" id="simPhoto" src="assets/img-f2e19543d922.jpg" alt="Foto ruang keluarga proyek Greenlake dengan dinding TV marmer dan rak display ber-LED" />
+                <img class="sim-photo sim-layer" id="simVariant" alt="" aria-hidden="true" />
+                <div class="sim-fx sim-fx-light" id="simFxLight"></div>
+                <span class="sim-badge" id="simBadge">Foto proyek asli · Greenlake</span>
+              </div>
+              <div class="sim-summary">
+                <p id="simSummary" aria-live="polite"></p>
+                <a class="btn btn-wa" id="simWa" href="#" target="_blank" rel="noopener">Minta Desain Seperti Ini via WhatsApp</a>
+              </div>
+            </div>
+            <div class="sim-panel">
+              <div class="sim-group">
+                <h4>Ruangan</h4>
+                <div class="sim-rooms" id="simRooms" role="group" aria-label="Pilih ruangan">
+                  <button type="button" data-room="keluarga" class="active">Ruang Keluarga</button>
+                  <button type="button" data-room="tidur">Kamar Tidur</button>
+                  <button type="button" data-room="makan">Ruang Makan</button>
+                  <button type="button" data-room="dapur">Dapur</button>
+                  <button type="button" data-room="mandi">Kamar Mandi</button>
+                  <button type="button" data-room="kerja">Ruang Kerja</button>
+                  <button type="button" data-room="anak">Kamar Anak</button>
+                  <button type="button" data-room="foyer">Foyer</button>
+                </div>
+              </div>
+              <div class="sim-group">
+                <h4>Gaya</h4>
+                <div class="sim-styles" id="simStyles" role="group" aria-label="Pilih gaya">
+                  <button type="button" data-style="luxury" class="active">Modern Luxury</button>
+                  <button type="button" data-style="scandi">Skandinavia</button>
+                  <button type="button" data-style="klasik">Klasik Elegan</button>
+                  <button type="button" data-style="japandi">Japandi</button>
+                  <button type="button" data-style="industrial">Industrial</button>
+                </div>
+              </div>
+              <div class="sim-group">
+                <h4>Finishing Dinding</h4>
+                <div class="sim-mats" id="wallMatBox" role="group" aria-label="Pilih finishing dinding"></div>
+                <p class="sim-pick" id="wallMatName"></p>
+              </div>
+              <div class="sim-group">
+                <h4>Warna Dinding</h4>
+                <div class="swatches" id="wallSw" role="group" aria-label="Pilih warna dinding"></div>
+                <p class="sim-pick" id="wallName"></p>
+              </div>
+              <div class="sim-group">
+                <h4>Material Lantai</h4>
+                <div class="sim-mats" id="floorBox" role="group" aria-label="Pilih material lantai"></div>
+                <p class="sim-pick" id="floorName"></p>
+              </div>
+              <div class="sim-group">
+                <h4>Material Pelapis Sofa &amp; Furnitur Lunak</h4>
+                <div class="sim-mats" id="fabricBox" role="group" aria-label="Pilih material pelapis sofa"></div>
+                <p class="sim-pick" id="fabricName"></p>
+              </div>
+              <div class="sim-group">
+                <h4>Finishing Kayu &amp; Kabinet</h4>
+                <div class="sim-mats" id="woodBox" role="group" aria-label="Pilih finishing kayu dan kabinet"></div>
+                <p class="sim-pick" id="woodName"></p>
+              </div>
+              <div class="sim-group">
+                <h4>Material Meja &amp; Countertop</h4>
+                <div class="sim-mats" id="topBox" role="group" aria-label="Pilih material meja dan countertop"></div>
+                <p class="sim-pick" id="topName"></p>
+              </div>
+              <div class="sim-group">
+                <h4>Warna Aksen &amp; Logam</h4>
+                <div class="swatches" id="accentSw" role="group" aria-label="Pilih warna aksen"></div>
+                <p class="sim-pick" id="accentName"></p>
+              </div>
+              <div class="sim-group">
+                <h4>Pencahayaan</h4>
+                <div class="seg" id="lightSeg" role="group" aria-label="Pilih pencahayaan">
+                  <button type="button" data-light="siang" class="active">Siang</button>
+                  <button type="button" data-light="senja">Senja</button>
+                  <button type="button" data-light="malam">Malam</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HARGA -->
+      <section id="harga">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Paket Harga Borongan</p>
+            <h2>Harga jelas per meter persegi</h2>
+            <p>Paket borongan design &amp; build untuk show unit dan hunian. Harga per m² luas interior yang dikerjakan — tanpa biaya siluman, RAB dirinci sebelum pengerjaan dimulai.</p>
+          </div>
+          <div class="tiers">
+            <article class="tier">
+              <p class="t-name">Essential</p>
+              <p class="t-price">Rp2,8 jt<small> /m²</small></p>
+              <p class="t-desc">Untuk show unit dan hunian yang butuh tampil rapi dan fungsional dengan anggaran efisien.</p>
+              <ul>
+                <li>Desain interior lengkap</li>
+                <li>Furniture custom standar</li>
+                <li>Kitchen set standar</li>
+                <li>Material berkualitas standar</li>
+                <li>Garansi pengerjaan 6 bulan</li>
+              </ul>
+              <a class="btn btn-ghost" href="https://wa.me/6287808874544?text=Halo%20ARDSign%20Studio%2C%20saya%20tertarik%20Paket%20Essential%20Rp2%2C8%20jt%2Fm%C2%B2.%20Boleh%20info%20lebih%20lanjut%3F" target="_blank" rel="noopener">Pilih Essential</a>
+            </article>
+            <article class="tier featured">
+              <span class="flag">Paling Dipilih</span>
+              <p class="t-name">Siap Huni</p>
+              <p class="t-price">Rp3,5 jt<small> /m²</small></p>
+              <p class="t-desc">Paket rekomendasi kami — unit selesai sampai detail akhir, tinggal masuk dan tempati.</p>
+              <ul>
+                <li>Semua fasilitas paket Essential</li>
+                <li>Material grade di atas standar</li>
+                <li>Furniture custom lengkap</li>
+                <li>Detail aksen marmer &amp; logam</li>
+                <li>Pengerjaan sampai siap huni</li>
+                <li>Garansi pengerjaan 6 bulan</li>
+              </ul>
+              <a class="btn btn-brass" href="https://wa.me/6287808874544?text=Halo%20ARDSign%20Studio%2C%20saya%20tertarik%20Paket%20Siap%20Huni%20Rp3%2C5%20jt%2Fm%C2%B2.%20Boleh%20info%20lebih%20lanjut%3F" target="_blank" rel="noopener">Pilih Siap Huni</a>
+            </article>
+            <article class="tier">
+              <p class="t-name">Premium</p>
+              <p class="t-price">Rp4,8 jt<small> /m²</small></p>
+              <p class="t-desc">Untuk hunian dan ruang premium — kos &amp; kantor eksklusif, rumah contoh unggulan, dan unit display.</p>
+              <ul>
+                <li>Semua fasilitas paket Siap Huni</li>
+                <li>Material &amp; finishing premium</li>
+                <li>Panel marmer dan aksen emas</li>
+                <li>Pencahayaan dekoratif lengkap</li>
+                <li>Garansi pengerjaan 6 bulan</li>
+              </ul>
+              <a class="btn btn-ghost" href="https://wa.me/6287808874544?text=Halo%20ARDSign%20Studio%2C%20saya%20tertarik%20Paket%20Premium%20Rp4%2C8%20jt%2Fm%C2%B2.%20Boleh%20info%20lebih%20lanjut%3F" target="_blank" rel="noopener">Pilih Premium</a>
+            </article>
+          </div>
+          <div class="pay-note">
+            <b>Skema pembayaran bertahap 50 / 30 / 20</b> — 50% di awal, 30% saat pengerjaan berjalan, 20% setelah serah terima. Untuk developer dan proyek volume besar (perumahan, hotel, kos) tersedia harga borongan khusus per unit — silakan konsultasikan kebutuhan proyek Anda.
+          </div>
+
+          <div class="calc" id="kalkulator">
+            <h3>Hitung estimasi biaya Anda</h3>
+            <p>Masukkan luas interior yang akan dikerjakan dan pilih paket — estimasi langsung muncul, dan bisa dikirim ke WhatsApp kami untuk penawaran resmi.</p>
+            <div class="calc-grid">
+              <div class="field">
+                <label for="luas">Luas interior (m²)</label>
+                <input type="number" id="luas" min="1" max="10000" value="36" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="paket">Paket</label>
+                <select id="paket">
+                  <option value="2800000">Essential — Rp2,8 jt/m²</option>
+                  <option value="3500000" selected>Siap Huni — Rp3,5 jt/m²</option>
+                  <option value="4800000">Premium — Rp4,8 jt/m²</option>
+                </select>
+              </div>
+              <div class="calc-out" aria-live="polite">
+                <span>Estimasi total</span>
+                <b id="estimasi">Rp126.000.000</b>
+              </div>
+            </div>
+            <a class="btn btn-wa" id="calcWa" href="#" target="_blank" rel="noopener">Kirim Estimasi Ini via WhatsApp</a>
+            <p style="margin-top:0.9rem; font-size:0.88rem; color: var(--ink-2);">Estimasi awal berdasarkan harga paket per m². Angka final mengikuti survei lokasi, pilihan material, dan RAB yang disepakati.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROSES -->
+      <section id="proses" style="padding-top: 0.5rem;">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Proses Kerja</p>
+            <h2>Dari konsultasi sampai serah terima</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="n">1</span>
+              <h3>Konsultasi &amp; Survei</h3>
+              <p>Ceritakan kebutuhan dan gaya yang Anda inginkan lewat WhatsApp, lalu tim kami survei dan ukur lokasi.</p>
+            </div>
+            <div class="step">
+              <span class="n">2</span>
+              <h3>Konsep Desain</h3>
+              <p>Anda menerima konsep desain lengkap untuk disetujui — rancangannya jelas sejak awal, sebelum pengerjaan dimulai.</p>
+            </div>
+            <div class="step">
+              <span class="n">3</span>
+              <h3>RAB &amp; Kesepakatan</h3>
+              <p>Rincian biaya transparan per item. Pembayaran bertahap 50/30/20 mengikuti progres pengerjaan.</p>
+            </div>
+            <div class="step">
+              <span class="n">4</span>
+              <h3>Produksi &amp; Pengerjaan</h3>
+              <p>Furniture custom diproduksi dan dipasang oleh tim kami, dengan kabar progres selama pengerjaan.</p>
+            </div>
+            <div class="step">
+              <span class="n">5</span>
+              <h3>Serah Terima &amp; Garansi</h3>
+              <p>Pemeriksaan akhir bersama Anda, lalu serah terima. Semua pengerjaan bergaransi 6 bulan.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TENTANG -->
+      <section class="about" id="tentang">
+        <div class="wrap about-grid">
+          <div>
+            <p class="kicker">Tentang ARDSign</p>
+            <h2>Studio desain yang juga membangun</h2>
+            <p><b>ARDSign Studio</b> adalah studio interior dengan tagline <b>“We Design, We Build”</b> — kami merancang sekaligus mengerjakan, sehingga tidak ada desain bagus yang hilang di tengah jalan.</p>
+            <p>Berbasis di <b>Tangerang</b>, kami melayani proyek di <b>Jakarta &amp; Jabodetabek</b>, dan untuk proyek skala besar — perumahan, hotel, dan gedung — kami juga mengerjakan proyek <b>luar kota, termasuk Jayapura, Papua</b>.</p>
+            <p>Untuk pemilik properti dan developer, kami juga menyediakan virtual staging agar unit kosong tampil menarik dan lebih cepat terjual.</p>
+            <a class="btn btn-brass" href="https://www.instagram.com/ardsign.studio" target="_blank" rel="noopener" style="margin-top:0.6rem;">Lihat Instagram @ardsign.studio</a>
+          </div>
+          <img src="assets/img-92c10dc48ad7.jpg" alt="Kamar tidur dengan wardrobe kayu penuh dan headboard marmer aksen emas karya ARDSign Studio" loading="lazy" />
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">FAQ</p>
+            <h2>Sering ditanyakan</h2>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Berapa biaya design &amp; build di ARDSign?</summary>
+              <p>Paket borongan kami mulai Rp2,8 jt/m² (Essential), Rp3,5 jt/m² (Siap Huni), dan Rp4,8 jt/m² (Premium), dihitung dari luas interior yang dikerjakan. Coba kalkulator estimasi di bagian Paket Harga untuk gambaran awal — angka final mengikuti survei dan RAB yang disepakati bersama.</p>
+            </details>
+            <details>
+              <summary>Bagaimana skema pembayarannya?</summary>
+              <p>Bertahap 50/30/20: 50% di awal sebagai tanda jadi dan mulai produksi, 30% saat pengerjaan berjalan, dan 20% setelah serah terima selesai.</p>
+            </details>
+            <details>
+              <summary>Apakah ada garansi?</summary>
+              <p>Ada. Semua pengerjaan design &amp; build kami bergaransi 6 bulan sejak serah terima.</p>
+            </details>
+            <details>
+              <summary>Saya di luar kota — apakah bisa?</summary>
+              <p>Bisa. Untuk proyek skala besar seperti perumahan, hotel, kos premium, dan gedung, kami mengerjakan proyek luar kota termasuk Jayapura, Papua. Untuk virtual staging, pengerjaan sepenuhnya online — bisa dari mana saja.</p>
+            </details>
+            <details>
+              <summary>Bagaimana cara memulai?</summary>
+              <p>Cukup chat WhatsApp 0878-0887-4544 atau email ke ardsign10@gmail.com. Ceritakan jenis ruangan, lokasi, dan perkiraan luas — kami bantu hitungkan estimasi awalnya.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- KONTAK -->
+      <section class="contact" id="kontak">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Kontak</p>
+            <h2>Mulai proyek Anda hari ini</h2>
+            <p>Konsultasi awal gratis — ceritakan dulu kebutuhan Anda, kami bantu hitungkan estimasinya.</p>
+          </div>
+          <div class="contact-grid">
+            <a class="c-card" href="https://wa.me/6287808874544?text=Halo%20ARDSign%20Studio%2C%20saya%20mau%20konsultasi%20interior." target="_blank" rel="noopener">
+              <p class="c-label">WhatsApp</p>
+              <p class="c-value">0878-0887-4544</p>
+              <p class="c-note">Cara tercepat — biasanya dibalas di jam kerja.</p>
+            </a>
+            <a class="c-card" href="mailto:ardsign10@gmail.com?subject=Konsultasi%20Interior%20—%20ARDSign%20Studio">
+              <p class="c-label">Email</p>
+              <p class="c-value">ardsign10@gmail.com</p>
+              <p class="c-note">Untuk penawaran proyek dan kerja sama developer.</p>
+            </a>
+            <a class="c-card" href="https://www.instagram.com/ardsign.studio" target="_blank" rel="noopener">
+              <p class="c-label">Instagram</p>
+              <p class="c-value">@ardsign.studio</p>
+              <p class="c-note">Portofolio terbaru: Casa Jardin, The Smith, Paddington, dan lainnya.</p>
+            </a>
+          </div>
+          <div class="big-cta">
+            <h3>Ruang impian Anda tinggal selangkah lagi.</h3>
+            <p>Desain kami yang gambar, pembangunan kami yang kerjakan.</p>
+            <a class="btn btn-wa" href="https://wa.me/6287808874544?text=Halo%20ARDSign%20Studio%2C%20saya%20mau%20konsultasi%20interior." target="_blank" rel="noopener" style="font-size:1.05rem; padding:0.9rem 2rem;">Chat WhatsApp Sekarang</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <a class="brand" href="#atas" style="text-decoration:none;">
+            <img src="assets/img-d323969d1422.png" alt="Logo ARDSign Studio" width="1400" height="572" />
+          </a>
+          <nav aria-label="Navigasi bawah">
+            <a href="#layanan">Layanan</a>
+            <a href="#proyek">Proyek</a>
+            <a href="#portofolio">Portofolio</a>
+            <a href="#simulasi">Simulasi</a>
+            <a href="#harga">Paket Harga</a>
+            <a href="#proses">Proses</a>
+            <a href="#faq">FAQ</a>
+            <a href="#kontak">Kontak</a>
+          </nav>
+        </div>
+        <small>© 2026 ARDSign Studio — We Design, We Build. Tangerang · Jakarta &amp; Jabodetabek · Proyek besar luar kota termasuk Jayapura.</small>
+      </div>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/6287808874544?text=Halo%20ARDSign%20Studio%2C%20saya%20mau%20konsultasi%20interior." target="_blank" rel="noopener" aria-label="Chat WhatsApp ARDSign Studio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.7 28l6.3-1.6c1.5.8 3.2 1.3 5 1.3 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.7 1 1-3.6-.2-.4c-1-1.5-1.5-3.3-1.5-5.2C6.8 9.7 10.9 5.6 16 5.6S25.2 9.7 25.2 14.9 21.1 24.7 16 24.7zm5.2-7.3c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.2-.2-.5-.3z"/></svg>
+    </a>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Lihat foto portofolio">
+      <button class="lb-btn lb-close" id="lbClose" aria-label="Tutup">✕</button>
+      <button class="lb-btn lb-prev" id="lbPrev" aria-label="Foto sebelumnya">‹</button>
+      <figure>
+        <img id="lbImg" alt="" />
+        <figcaption id="lbCap"></figcaption>
+      </figure>
+      <button class="lb-btn lb-next" id="lbNext" aria-label="Foto berikutnya">›</button>
+    </div>
+
+    <script>
+      // Menu mobile
+      var burger = document.getElementById('burger');
+      var mobileMenu = document.getElementById('mobileMenu');
+      burger.addEventListener('click', function () {
+        var open = mobileMenu.classList.toggle('open');
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Filter portofolio
+      var filterBtns = document.querySelectorAll('.filters button');
+      var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var f = btn.getAttribute('data-filter');
+          shots.forEach(function (s) {
+            s.classList.toggle('hide', f !== 'semua' && s.getAttribute('data-cat') !== f);
+          });
+        });
+      });
+
+      // Lightbox
+      var lightbox = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lbImg');
+      var lbCap = document.getElementById('lbCap');
+      var current = 0;
+      function visibleShots() {
+        return shots.filter(function (s) { return !s.classList.contains('hide'); });
+      }
+      function showLb(list, idx) {
+        current = (idx + list.length) % list.length;
+        var img = list[current].querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = list[current].getAttribute('data-title') || img.alt;
+      }
+      shots.forEach(function (s) {
+        s.addEventListener('click', function () {
+          var list = visibleShots();
+          lightbox.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          showLb(list, list.indexOf(s));
+        });
+      });
+      function closeLb() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      document.getElementById('lbClose').addEventListener('click', closeLb);
+      document.getElementById('lbPrev').addEventListener('click', function () { showLb(visibleShots(), current - 1); });
+      document.getElementById('lbNext').addEventListener('click', function () { showLb(visibleShots(), current + 1); });
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLb(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') showLb(visibleShots(), current - 1);
+        if (e.key === 'ArrowRight') showLb(visibleShots(), current + 1);
+      });
+
+      // Kalkulator estimasi
+      var luasEl = document.getElementById('luas');
+      var paketEl = document.getElementById('paket');
+      var estEl = document.getElementById('estimasi');
+      var calcWa = document.getElementById('calcWa');
+      function formatRp(n) {
+        return 'Rp' + n.toLocaleString('id-ID');
+      }
+      function hitung() {
+        var luas = parseFloat(luasEl.value) || 0;
+        if (luas < 0) luas = 0;
+        var harga = parseFloat(paketEl.value) || 0;
+        var total = Math.round(luas * harga);
+        estEl.textContent = formatRp(total);
+        var namaPaket = paketEl.options[paketEl.selectedIndex].text;
+        var pesan = 'Halo ARDSign Studio, saya mau minta penawaran. Estimasi dari website: luas '
+          + luas + ' m², paket ' + namaPaket + ', estimasi total ' + formatRp(total) + '. Mohon info langkah berikutnya.';
+        calcWa.href = 'https://wa.me/6287808874544?text=' + encodeURIComponent(pesan);
+      }
+      luasEl.addEventListener('input', hitung);
+      paketEl.addEventListener('change', hitung);
+      hitung();
+
+      // ---------- Simulasi Ruangan (foto proyek asli + material spesifik) ----------
+      var SIM_WALLCOLORS = [
+        { name: 'Putih Hangat', c: '#f3ead9' },
+        { name: 'Krem', c: '#e9dab9' },
+        { name: 'Sage', c: '#b3bfa4' },
+        { name: 'Greige', c: '#cdbba7' },
+        { name: 'Biru Abu', c: '#9fb2bd' },
+        { name: 'Terracotta Lembut', c: '#d9a184' },
+        { name: 'Abu Arang', c: '#5d5952' },
+        { name: 'Hijau Zamrud', c: '#476b57' }
+      ];
+      var SIM_WALLMATS = [
+        { name: 'Cat Doff Premium', key: 'cat' },
+        { name: 'Panel Marmer Carrara', key: 'marmer' },
+        { name: 'Panel Slat Kayu Jati', key: 'slat' },
+        { name: 'Batu Alam Andesit', key: 'batu' },
+        { name: 'Semen Ekspos / Microcement', key: 'semen' },
+        { name: 'Wallpaper Tekstur Linen', key: 'wallpaper' },
+        { name: 'Wainscoting / Moulding Klasik', key: 'wainscot' },
+        { name: 'Panel Cermin Bevel', key: 'cermin' }
+      ];
+      var SIM_FLOORS = [
+        { name: 'Marmer Carrara Putih', bg: 'repeating-linear-gradient(115deg, transparent 0 58px, rgba(115,110,125,0.35) 58px 60px, transparent 60px 120px), linear-gradient(#ede8dc, #e2dbcb)', size: 'cover', op: 0.55 },
+        { name: 'Marmer Nero Marquina Hitam', bg: 'repeating-linear-gradient(115deg, transparent 0 52px, rgba(255,255,255,0.40) 52px 54px, transparent 54px 110px), linear-gradient(#333133, #242324)', size: 'cover', op: 0.62 },
+        { name: 'Granit Star White', bg: 'radial-gradient(rgba(40,40,45,0.5) 1.6px, transparent 2.2px), radial-gradient(rgba(255,255,255,0.5) 1.4px, transparent 2px), linear-gradient(#98958e, #8a877f)', size: '26px 26px, 34px 34px, cover', op: 0.55 },
+        { name: 'Parket Kayu Jati', bg: 'repeating-linear-gradient(0deg, rgba(40,22,6,0.28) 0 2px, transparent 2px 36px), repeating-linear-gradient(90deg, rgba(40,22,6,0.18) 0 2px, transparent 2px 130px), linear-gradient(#8a5a30, #7a4e28)', size: 'cover', op: 0.6 },
+        { name: 'Parket Oak Eropa', bg: 'repeating-linear-gradient(0deg, rgba(90,60,25,0.25) 0 2px, transparent 2px 36px), repeating-linear-gradient(90deg, rgba(90,60,25,0.15) 0 2px, transparent 2px 130px), linear-gradient(#c8a068, #bb9257)', size: 'cover', op: 0.58 },
+        { name: 'Parket Herringbone', bg: 'repeating-linear-gradient(45deg, rgba(60,35,10,0.20) 0 3px, transparent 3px 26px), repeating-linear-gradient(-45deg, rgba(255,255,255,0.12) 0 3px, transparent 3px 26px), linear-gradient(#a97c46, #9a6f3c)', size: 'cover', op: 0.6 },
+        { name: 'Vinyl SPC Motif Kayu', bg: 'repeating-linear-gradient(0deg, rgba(70,45,18,0.22) 0 2px, transparent 2px 44px), linear-gradient(#b28c5e, #a37f52)', size: 'cover', op: 0.55 },
+        { name: 'Keramik Abu 60×60', bg: 'linear-gradient(rgba(50,50,50,0.25) 2px, transparent 2px), linear-gradient(90deg, rgba(50,50,50,0.25) 2px, transparent 2px), linear-gradient(#b9bcbc, #a9acac)', size: '56px 56px, 56px 56px, cover', op: 0.5 },
+        { name: 'Teraso', bg: 'radial-gradient(rgba(150,90,60,0.55) 3px, transparent 4px), radial-gradient(rgba(80,90,100,0.5) 2.4px, transparent 3.4px), radial-gradient(rgba(190,170,130,0.6) 2px, transparent 3px), linear-gradient(#d8cfbc, #cfc3ab)', size: '52px 52px, 38px 38px, 30px 30px, cover', op: 0.55 },
+        { name: 'Semen Poles Ekspos', bg: 'radial-gradient(ellipse 50% 40% at 35% 40%, rgba(255,255,255,0.16), transparent 70%), linear-gradient(#a3a3a0, #96968f)', size: 'cover', op: 0.55 },
+        { name: 'Karpet Wool Abu', bg: 'radial-gradient(rgba(60,55,48,0.35) 1.3px, transparent 2px), linear-gradient(#8d8578, #7e7668)', size: '9px 9px, cover', op: 0.6 }
+      ];
+      var SIM_FABRICS = [
+        { name: 'Beludru Velvet Zamrud', bg: 'linear-gradient(135deg, #4d7263, #3a5a4d)', size: 'cover', op: 0.55 },
+        { name: 'Beludru Velvet Abu', bg: 'linear-gradient(135deg, #8d8578, #6f675a)', size: 'cover', op: 0.5 },
+        { name: 'Kulit Sapi Cokelat', bg: 'radial-gradient(ellipse 55% 40% at 32% 28%, rgba(255,235,200,0.20), transparent 70%), linear-gradient(135deg, #8a5a34, #6f4525)', size: 'cover', op: 0.55 },
+        { name: 'Kulit Sintetis Hitam', bg: 'linear-gradient(135deg, #3c3a38, #2a2826)', size: 'cover', op: 0.55 },
+        { name: 'Linen Belgia Natural', bg: 'repeating-linear-gradient(0deg, rgba(105,90,60,0.16) 0 2px, transparent 2px 6px), repeating-linear-gradient(90deg, rgba(105,90,60,0.16) 0 2px, transparent 2px 6px), linear-gradient(#cfc4ae, #bfb198)', size: 'cover', op: 0.5 },
+        { name: 'Bouclé Wol Krem', bg: 'radial-gradient(rgba(150,135,110,0.45) 2px, transparent 3px), linear-gradient(#e6ded0, #d9cfba)', size: '11px 11px, cover', op: 0.55 },
+        { name: 'Katun Canvas Terracotta', bg: 'linear-gradient(135deg, #c08552, #a96f42)', size: 'cover', op: 0.5 },
+        { name: 'Suede Taupe', bg: 'linear-gradient(135deg, #9a8a76, #87755f)', size: 'cover', op: 0.5 }
+      ];
+      var SIM_WOODS = [
+        { name: 'Veneer Walnut Amerika', bg: 'repeating-linear-gradient(90deg, rgba(35,20,6,0.18) 0 2px, transparent 2px 10px), linear-gradient(#6e5136, #5b4128)', size: 'cover', op: 0.55 },
+        { name: 'Kayu Jati Solid', bg: 'repeating-linear-gradient(90deg, rgba(45,26,6,0.16) 0 2px, transparent 2px 12px), linear-gradient(#7d5a33, #6b4b29)', size: 'cover', op: 0.55 },
+        { name: 'HPL Oak Terang', bg: 'repeating-linear-gradient(90deg, rgba(90,60,25,0.14) 0 2px, transparent 2px 10px), linear-gradient(#b08b57, #a07c49)', size: 'cover', op: 0.55 },
+        { name: 'Duco Putih Doff', bg: 'linear-gradient(#efe9dc, #e3dac6)', size: 'cover', op: 0.6 },
+        { name: 'Duco Sage', bg: 'linear-gradient(#93a188, #829173)', size: 'cover', op: 0.6 },
+        { name: 'Melamin Abu Grafit', bg: 'linear-gradient(#55524e, #464441)', size: 'cover', op: 0.6 },
+        { name: 'Kayu Sungkai Natural', bg: 'repeating-linear-gradient(90deg, rgba(100,72,30,0.14) 0 2px, transparent 2px 11px), linear-gradient(#c2a06b, #b28e58)', size: 'cover', op: 0.55 }
+      ];
+      var SIM_TOPS = [
+        { name: 'Marmer Carrara', bg: 'repeating-linear-gradient(115deg, transparent 0 40px, rgba(115,110,125,0.4) 40px 42px, transparent 42px 84px), linear-gradient(#f0ebdf, #e4ddcd)', size: 'cover', op: 0.6 },
+        { name: 'Marmer Nero Marquina', bg: 'repeating-linear-gradient(115deg, transparent 0 38px, rgba(255,255,255,0.45) 38px 40px, transparent 40px 80px), linear-gradient(#2e2c2e, #201f20)', size: 'cover', op: 0.65 },
+        { name: 'Granit Hitam', bg: 'radial-gradient(rgba(255,255,255,0.5) 1.3px, transparent 2px), linear-gradient(#2c2c2e, #222224)', size: '22px 22px, cover', op: 0.62 },
+        { name: 'Kayu Jati Solid', bg: 'repeating-linear-gradient(0deg, rgba(45,26,6,0.16) 0 2px, transparent 2px 12px), linear-gradient(#7d5a33, #6b4b29)', size: 'cover', op: 0.6 },
+        { name: 'Kaca Tempered Bening', bg: 'linear-gradient(135deg, #b9ccd1, #9db8c0)', size: 'cover', op: 0.45 },
+        { name: 'Sintered Stone Abu', bg: 'repeating-linear-gradient(115deg, transparent 0 46px, rgba(210,210,215,0.3) 46px 48px, transparent 48px 96px), linear-gradient(#8f8d88, #7f7d78)', size: 'cover', op: 0.6 },
+        { name: 'Microcement Abu', bg: 'linear-gradient(#a3a099, #948f87)', size: 'cover', op: 0.6 }
+      ];
+      var SIM_ACCENTS = [
+        { name: 'Emas', a: '#b9892f' },
+        { name: 'Hitam Matte', a: '#3a3733' },
+        { name: 'Putih Bersih', a: '#efe9dc' },
+        { name: 'Biru Navy', a: '#2e4a6b' },
+        { name: 'Hijau Sage', a: '#7d8b6a' },
+        { name: 'Terracotta', a: '#c96f4a' }
+      ];
+      var SIM_STYLES = {
+        luxury:    { label: 'Modern Luxury', wallmat: 1, wall: 0, floor: 0, fabric: 1, wood: 0, top: 0, accent: 0, filter: 'saturate(1.12) contrast(1.05)' },
+        scandi:    { label: 'Skandinavia', wallmat: 0, wall: 0, floor: 4, fabric: 4, wood: 2, top: 3, accent: 4, filter: 'brightness(1.07) saturate(0.82)' },
+        klasik:    { label: 'Klasik Elegan', wallmat: 6, wall: 1, floor: 3, fabric: 2, wood: 1, top: 0, accent: 0, filter: 'sepia(0.16) saturate(1.05) contrast(1.03)' },
+        japandi:   { label: 'Japandi', wallmat: 0, wall: 3, floor: 4, fabric: 4, wood: 6, top: 3, accent: 4, filter: 'brightness(1.04) saturate(0.78) sepia(0.08)' },
+        industrial:{ label: 'Industrial', wallmat: 4, wall: 6, floor: 9, fabric: 3, wood: 5, top: 2, accent: 1, filter: 'saturate(0.68) contrast(1.12)' }
+      };
+      var SIM_LIGHTS = {
+        siang: { label: 'Siang', bg: 'linear-gradient(rgba(255,255,255,0), rgba(255,255,255,0))', op: 0, filter: '' },
+        senja: { label: 'Senja', bg: 'linear-gradient(180deg, rgba(255,140,50,0.10), rgba(255,110,30,0.24))', op: 1, filter: 'sepia(0.25) saturate(1.12) brightness(0.97)' },
+        malam: { label: 'Malam', bg: 'radial-gradient(ellipse 60% 45% at 50% 30%, rgba(255,190,90,0.28), transparent 70%), linear-gradient(rgba(8,12,32,0.42), rgba(8,12,32,0.42))', op: 1, filter: 'brightness(0.8) saturate(0.95)' }
+      };
+      var SIM_ROOMS = {
+        keluarga: { label: 'Ruang Keluarga', img: 'assets/img-f2e19543d922.jpg', badge: 'Foto proyek asli · Greenlake — dinding TV marmer',
+          alt: 'Foto ruang keluarga proyek Greenlake dengan dinding TV marmer dan rak display ber-LED',
+          wall: 'polygon(31% 17%, 80% 17%, 80% 72%, 31% 72%)', floor: 'polygon(30% 87%, 100% 84%, 100% 100%, 28% 100%)',
+          fabric: null, wood: 'polygon(80% 2%, 92% 2%, 92% 90%, 80% 90%)', top: 'polygon(31% 71%, 80% 71%, 80% 76%, 31% 76%)' },
+        tidur: { label: 'Kamar Tidur', img: 'assets/img-aeca214e801c.jpg', badge: 'Render fotorealistik · Kamar tidur headboard marmer',
+          alt: 'Kamar tidur utama dengan dinding headboard marmer, tempat tidur abu-abu, dan sofa putih',
+          wall: 'polygon(20% 6%, 63% 6%, 63% 42%, 20% 42%)', floor: 'polygon(59% 78%, 100% 72%, 100% 100%, 60% 100%)',
+          fabric: 'polygon(28% 56%, 88% 56%, 90% 88%, 33% 100%)', wood: 'polygon(26% 62%, 36% 62%, 36% 79%, 26% 79%)', top: 'polygon(80% 62%, 97% 62%, 97% 70%, 80% 70%)' },
+        makan: { label: 'Ruang Makan', img: 'assets/img-70a17d1074b9.jpg', badge: 'Render fotorealistik · Ruang makan & dinding TV panel kayu',
+          alt: 'Ruang makan dengan meja marmer, lampu gantung cincin emas, dan dinding TV panel kayu',
+          wall: 'polygon(38% 12%, 89% 12%, 89% 69%, 38% 69%)', floor: null,
+          fabric: 'polygon(29% 68%, 100% 68%, 100% 82%, 29% 82%)', wood: 'polygon(89% 5%, 100% 5%, 100% 93%, 89% 93%)', top: 'polygon(0% 74%, 96% 74%, 96% 100%, 0% 100%)' },
+        dapur: { label: 'Dapur', img: 'assets/img-c9ed689364f3.jpg', badge: 'Render fotorealistik · Dapur Citra 6 — island marmer hitam',
+          alt: 'Dapur modern proyek Citra 6 dengan island marmer hitam, kabinet sage, dan aksen emas',
+          wall: 'polygon(0% 40%, 42% 40%, 42% 57%, 0% 57%)', floor: 'polygon(42% 74%, 100% 74%, 100% 100%, 42% 100%)',
+          fabric: 'polygon(28% 53%, 57% 53%, 57% 72%, 28% 72%)', wood: 'polygon(0% 13%, 42% 13%, 42% 40%, 0% 40%)', top: 'polygon(0% 55%, 42% 55%, 42% 62%, 0% 62%)' },
+        mandi: { label: 'Kamar Mandi', img: 'assets/img-d3f58d08ef57.jpg', badge: 'Foto proyek asli · Kamar mandi wastafel marmer',
+          alt: 'Kamar mandi utama dengan wastafel marmer, cermin besar, dan laci gagang emas',
+          wall: 'polygon(23% 0%, 67% 0%, 67% 61%, 23% 61%)', floor: 'polygon(19% 91%, 72% 91%, 72% 100%, 19% 100%)',
+          fabric: null, wood: 'polygon(23% 73%, 66% 73%, 66% 92%, 23% 92%)', top: 'polygon(22% 66%, 66% 66%, 66% 74%, 22% 74%)' },
+        kerja: { label: 'Ruang Kerja', img: 'assets/img-fe529d7d681a.jpg', badge: 'Render fotorealistik · Kantor Daan Mogot',
+          alt: 'Ruang kerja kantor proyek Daan Mogot dengan partisi kaca dan meja kayu',
+          wall: 'polygon(58% 20%, 93% 20%, 93% 55%, 58% 55%)', floor: 'polygon(65% 75%, 100% 75%, 100% 96%, 65% 96%)',
+          fabric: 'polygon(0% 56%, 27% 56%, 27% 90%, 0% 90%)', wood: 'polygon(4% 57%, 60% 57%, 60% 76%, 4% 76%)', top: 'polygon(47% 86%, 86% 86%, 86% 100%, 47% 100%)' },
+        anak: { label: 'Kamar Anak', img: 'assets/img-a4f94a6b4d85.jpg', badge: 'Render fotorealistik · Kamar anak Greenlake',
+          alt: 'Kamar anak proyek Greenlake bernuansa pastel dengan mural, wardrobe, dan meja belajar',
+          wall: 'polygon(57% 0%, 100% 0%, 100% 55%, 57% 55%)', floor: 'polygon(0% 85%, 35% 85%, 35% 100%, 0% 100%)',
+          fabric: 'polygon(31% 79%, 97% 79%, 97% 100%, 31% 100%)', wood: 'polygon(15% 0%, 41% 0%, 41% 93%, 15% 93%)', top: 'polygon(40% 63%, 54% 63%, 54% 72%, 40% 72%)' },
+        foyer: { label: 'Foyer', img: 'assets/img-8379064c1721.jpg', badge: 'Render fotorealistik · Foyer konsol marmer & panel kayu gelap',
+          alt: 'Foyer dengan konsol marmer, cermin besar, dan panel kayu gelap beraksen emas',
+          wall: 'polygon(3% 0%, 33% 0%, 33% 99%, 3% 99%)', floor: 'polygon(88% 80%, 100% 80%, 100% 100%, 88% 100%)',
+          fabric: null, wood: 'polygon(29% 85%, 73% 85%, 73% 100%, 29% 100%)', top: 'polygon(27% 78%, 73% 78%, 73% 87%, 27% 87%)' }
+      };
+      // Varian foto asli: foto ruangan yang sama dengan materialnya benar-benar diganti
+      // (dirender ulang per material), dipetakan per ruangan & indeks pilihan material.
+      var SIM_VARIANTS = {
+        keluarga: { wall: { 0: 'assets/img-21811aac282c.jpg', 2: 'assets/img-7d8be9923992.jpg', 3: 'assets/img-42a41c297fb0.jpg', 4: 'assets/img-f39d2cad46ed.jpg', 5: 'assets/img-0ef6b1f43a56.jpg', 6: 'assets/img-cd20f29b2277.jpg', 7: 'assets/img-7d09079c209f.jpg' }, floor: { 1: 'assets/img-fe185ac3a118.jpg', 2: 'assets/img-8456d41bf56f.jpg', 3: 'assets/img-08355d08ebae.jpg', 4: 'assets/img-a080769b2b26.jpg', 5: 'assets/img-ea51e7fc01e0.jpg', 6: 'assets/img-eeef5578b5d1.jpg', 7: 'assets/img-a9112d0ae80d.jpg', 8: 'assets/img-8f0b149b8cf2.jpg', 9: 'assets/img-0787f356e9be.jpg', 10: 'assets/img-9d338ae9e0cb.jpg' }, fabric: { 0: 'assets/img-1094e0f5057c.jpg' }, wood: { 0: 'assets/img-b33c79f300bc.jpg', 1: 'assets/img-60c916e28091.jpg', 2: 'assets/img-21549b110b00.jpg', 3: 'assets/img-37d856acefd5.jpg', 5: 'assets/img-6cf499104ae5.jpg', 6: 'assets/img-fc0f38d9e295.jpg' }, top: { 2: 'assets/img-f301e0f32c19.jpg', 4: 'assets/img-0fb79155bdb0.jpg', 5: 'assets/img-c22ab174247b.jpg', 6: 'assets/img-f59a42f0c3c7.jpg' } },
+        tidur: { wall: { 0: 'assets/img-4a94a8402a65.jpg', 2: 'assets/img-c3c217aea22a.jpg', 3: 'assets/img-1131fdd63b27.jpg', 4: 'assets/img-bbc4e0b91efe.jpg', 5: 'assets/img-77d553de420b.jpg', 6: 'assets/img-1ab003f3712f.jpg', 7: 'assets/img-a963d206ce9d.jpg' }, floor: { 1: 'assets/img-411612e081cd.jpg', 2: 'assets/img-7e85501c0194.jpg', 3: 'assets/img-77bcb0b9790f.jpg', 4: 'assets/img-686b56251783.jpg', 5: 'assets/img-b6bb68e6fc21.jpg', 6: 'assets/img-e8586f2a76e1.jpg', 7: 'assets/img-3f7b1db16a4c.jpg', 8: 'assets/img-f7c0a305c1b8.jpg', 9: 'assets/img-f8d86093a1cd.jpg', 10: 'assets/img-e840bf7c3a54.jpg' }, fabric: { 0: 'assets/img-f11ddc7009f8.jpg', 2: 'assets/img-12fbbf9d5605.jpg', 4: 'assets/img-2205126aecf0.jpg', 5: 'assets/img-065d728b0d5f.jpg', 7: 'assets/img-3ba0ba76c4eb.jpg' }, wood: { 0: 'assets/img-f12a71888a1c.jpg', 1: 'assets/img-be66e0b9ca6b.jpg', 2: 'assets/img-2a894a94c241.jpg', 3: 'assets/img-17f9e17d64cd.jpg', 5: 'assets/img-6577c0b2a8aa.jpg', 6: 'assets/img-53b5f09b54e9.jpg' } },
+        makan: { wall: { 0: 'assets/img-56c97e831bed.jpg', 1: 'assets/img-11137a8b488d.jpg', 2: 'assets/img-9d0aff4ed336.jpg', 3: 'assets/img-ca224ec80758.jpg', 4: 'assets/img-3eddd4314916.jpg', 5: 'assets/img-db87afe35324.jpg', 6: 'assets/img-c7e3db8068d2.jpg', 7: 'assets/img-3cc858f5c4e2.jpg' }, floor: { 1: 'assets/img-ced83a0f6de1.jpg', 3: 'assets/img-3c0a1c34a174.jpg', 4: 'assets/img-af9c47286141.jpg', 5: 'assets/img-279e47366e7c.jpg', 6: 'assets/img-1bf94682b4fd.jpg', 7: 'assets/img-30bcd83f6a8e.jpg', 8: 'assets/img-6323644e3576.jpg', 9: 'assets/img-5bbe824ede2d.jpg', 10: 'assets/img-fb66363c9263.jpg' }, fabric: { 0: 'assets/img-fdd9ac383304.jpg', 2: 'assets/img-27150198bc65.jpg', 4: 'assets/img-c20a1bfefa79.jpg', 5: 'assets/img-aa4a8473fb5c.jpg', 7: 'assets/img-69bdfaa23f7a.jpg' }, wood: { 0: 'assets/img-1c25296c21fb.jpg', 1: 'assets/img-ba5b13540179.jpg', 2: 'assets/img-64bc14dd9a69.jpg', 3: 'assets/img-949fe3c5eb44.jpg', 5: 'assets/img-5e195d734cb8.jpg', 6: 'assets/img-9ae421e48bd5.jpg' }, top: { 3: 'assets/img-6a2e3554f5a4.jpg' } },
+        dapur: { wall: { 0: 'assets/img-91204abf1f75.jpg', 2: 'assets/img-400bb33534ca.jpg', 3: 'assets/img-6cb76ed709c0.jpg', 4: 'assets/img-04a65c2467f8.jpg', 5: 'assets/img-7b526e579b5c.jpg', 6: 'assets/img-6f551f9b8cbe.jpg', 7: 'assets/img-98a284c6b2ce.jpg' }, floor: { 1: 'assets/img-8eead42b4beb.jpg', 2: 'assets/img-eb7497d8209f.jpg', 3: 'assets/img-b8a0f0ce99f1.jpg' }, wood: { 0: 'assets/img-7f3f16db7dda.jpg' } },
+        mandi: { wall: { 0: 'assets/img-b94c7477b44b.jpg', 1: 'assets/img-fed2aa7c71de.jpg', 2: 'assets/img-67c2c0decff2.jpg', 3: 'assets/img-cde5544798b6.jpg', 4: 'assets/img-4a16df194086.jpg', 5: 'assets/img-90531e5c55b3.jpg', 6: 'assets/img-bf0179c0434f.jpg', 7: 'assets/img-e210ed792272.jpg' }, floor: { 1: 'assets/img-53181eea6313.jpg', 2: 'assets/img-65a059c828fd.jpg', 5: 'assets/img-5f858246a609.jpg', 6: 'assets/img-9a637b8465c9.jpg' } },
+        kerja: { wall: { 0: 'assets/img-38c0c93bd81c.jpg', 1: 'assets/img-ebb447eccc64.jpg', 2: 'assets/img-aa8ac07c5f5c.jpg', 3: 'assets/img-f5cf7b22d6a8.jpg', 4: 'assets/img-85b160277041.jpg', 5: 'assets/img-6f52a0b9bc12.jpg', 7: 'assets/img-7dda80e9d721.jpg' }, floor: { 1: 'assets/img-be7ed535fa0e.jpg', 2: 'assets/img-565e4224cefb.jpg', 3: 'assets/img-a4ff0eb0a0f3.jpg', 4: 'assets/img-85292fe374ad.jpg', 5: 'assets/img-8560f01ab6d9.jpg', 6: 'assets/img-acec8add16ef.jpg', 7: 'assets/img-783411f07901.jpg', 8: 'assets/img-1ce261739486.jpg', 9: 'assets/img-cbddacd9ab6c.jpg', 10: 'assets/img-9e34dc08ee21.jpg' }, fabric: { 0: 'assets/img-ef1dd94adf87.jpg', 2: 'assets/img-a628287fe6e1.jpg', 4: 'assets/img-3fa8ebfcc676.jpg', 5: 'assets/img-30564baead72.jpg', 7: 'assets/img-88a01e198985.jpg' }, wood: { 0: 'assets/img-11dbab2992d7.jpg', 1: 'assets/img-72a592f29966.jpg', 2: 'assets/img-5d5594f62bdf.jpg', 3: 'assets/img-1b281c6979da.jpg', 5: 'assets/img-33c14a2b5915.jpg', 6: 'assets/img-abfb48214aab.jpg' }, top: { 0: 'assets/img-1698c4d2e61b.jpg', 2: 'assets/img-ca71a24e0c87.jpg', 4: 'assets/img-a4ee0058e790.jpg', 5: 'assets/img-4854fc69df66.jpg', 6: 'assets/img-ca5facfdc340.jpg' } },
+        anak: { wall: { 0: 'assets/img-06d5a6f9cb73.jpg', 1: 'assets/img-bc9bf6920d40.jpg', 2: 'assets/img-993f44fe1730.jpg', 3: 'assets/img-34b8a39b1444.jpg', 4: 'assets/img-a8d8790033a9.jpg', 5: 'assets/img-0b164857f52b.jpg', 6: 'assets/img-396898c1b1c2.jpg', 7: 'assets/img-95d32543ff7f.jpg' }, floor: { 0: 'assets/img-30769a24f791.jpg', 1: 'assets/img-ee947d917247.jpg', 2: 'assets/img-24b7bea5ebcc.jpg', 4: 'assets/img-347e386b0a53.jpg', 5: 'assets/img-e7d94b5441bc.jpg', 6: 'assets/img-158014386fa7.jpg', 7: 'assets/img-6de8c1fdf1d2.jpg', 8: 'assets/img-f6fd9182e4a9.jpg', 9: 'assets/img-b021390d73ec.jpg', 10: 'assets/img-e71635459316.jpg' }, fabric: { 0: 'assets/img-79bdcb1439b3.jpg', 2: 'assets/img-d0d0880219e6.jpg', 4: 'assets/img-ae168c8718e1.jpg', 5: 'assets/img-5120cfffc177.jpg', 7: 'assets/img-a6b09886ea48.jpg' }, wood: { 0: 'assets/img-e93959ea7621.jpg', 1: 'assets/img-cbdff70c54c9.jpg', 2: 'assets/img-017d550832da.jpg', 3: 'assets/img-35753f7a0f47.jpg', 6: 'assets/img-dd705e1bd805.jpg' }, top: { 0: 'assets/img-c974ef2abf11.jpg', 2: 'assets/img-5644d52eddf2.jpg', 4: 'assets/img-bfaf459a9540.jpg', 5: 'assets/img-0f414f1879f3.jpg', 6: 'assets/img-16a6b35fd86b.jpg' } },
+        foyer: { wall: { 0: 'assets/img-a2daf2a8cbe9.jpg', 1: 'assets/img-129cb69a737c.jpg', 2: 'assets/img-54701afb50cf.jpg', 3: 'assets/img-e61fee5c083c.jpg', 4: 'assets/img-6f345889156e.jpg', 5: 'assets/img-685b5164e541.jpg', 6: 'assets/img-a92baf6c5679.jpg', 7: 'assets/img-9e50f7eadbda.jpg' }, floor: { 0: 'assets/img-cb7b5529c452.jpg', 1: 'assets/img-40d8263d5960.jpg', 2: 'assets/img-564120fbc4c9.jpg', 4: 'assets/img-55e6165ff276.jpg', 5: 'assets/img-55ab92ae953b.jpg', 6: 'assets/img-a39f37e1b193.jpg', 7: 'assets/img-6de225584073.jpg', 8: 'assets/img-96be0f70371b.jpg', 9: 'assets/img-a27b7dd1d07e.jpg', 10: 'assets/img-b14b5d0219f5.jpg' }, wood: { 0: 'assets/img-fe7ade39c736.jpg', 1: 'assets/img-b1fa633a4d3b.jpg', 2: 'assets/img-9431a91919cc.jpg', 3: 'assets/img-5a7402eacca9.jpg', 5: 'assets/img-6b79209f1d74.jpg', 6: 'assets/img-2badb9821b73.jpg' }, top: { 1: 'assets/img-54aad0c6566b.jpg', 2: 'assets/img-1389a49967ae.jpg' } }
+      };
+      var simState = { room: 'keluarga', style: 'luxury', wallmat: 1, wall: 0, floor: 0, fabric: 1, wood: 0, top: 0, accent: 0, light: 'siang', lastCat: 'wall' };
+      var simPhoto = document.getElementById('simPhoto');
+      var simBadge = document.getElementById('simBadge');
+      var simStage = document.getElementById('simStage');
+      var fxLight = document.getElementById('simFxLight');
+      var simSummary = document.getElementById('simSummary');
+      var simWa = document.getElementById('simWa');
+      // Satu foto varian tampil pada satu waktu: foto ruangan yang sama dengan
+      // material pada kategori itu benar-benar diganti (bukan lapisan di atas foto).
+      var simVariant = document.getElementById('simVariant');
+      function setSimVariant(src) {
+        if (src) {
+          if (simVariant.getAttribute('src') !== src) simVariant.src = src;
+          simVariant.classList.add('on');
+        } else {
+          simVariant.classList.remove('on');
+        }
+      }
+      function preloadVariants(roomKey) {
+        var v = SIM_VARIANTS[roomKey] || {};
+        ['wall', 'floor', 'fabric', 'wood', 'top'].forEach(function (k) {
+          if (v[k]) Object.keys(v[k]).forEach(function (i) { var im = new Image(); im.src = v[k][i]; });
+        });
+      }
+
+      function buildSwatches(containerId, items, colorOf, onPick) {
+        var box = document.getElementById(containerId);
+        items.forEach(function (item, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.style.background = colorOf(item);
+          b.title = item.name;
+          b.setAttribute('aria-label', item.name);
+          b.addEventListener('click', function () { onPick(i); });
+          box.appendChild(b);
+        });
+        return box;
+      }
+      function buildChips(containerId, items, onPick) {
+        var box = document.getElementById(containerId);
+        items.forEach(function (item, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = item.name;
+          b.setAttribute('data-label', item.name);
+          b.addEventListener('click', function () { onPick(i); });
+          box.appendChild(b);
+        });
+        return box;
+      }
+      function markActive(box, idx) {
+        if (!box) return;
+        Array.prototype.forEach.call(box.children, function (b, i) {
+          b.classList.toggle('active', i === idx);
+        });
+      }
+      var wallSwBox = buildSwatches('wallSw', SIM_WALLCOLORS, function (w) { return w.c; }, function (i) {
+        simState.wall = i; simState.style = null; simRender();
+      });
+      var accentSwBox = buildSwatches('accentSw', SIM_ACCENTS, function (a) { return a.a; }, function (i) {
+        simState.accent = i; simState.style = null; simRender();
+      });
+      var wallMatBox = buildChips('wallMatBox', SIM_WALLMATS, function (i) { simState.wallmat = i; simState.lastCat = 'wall'; simState.style = null; simRender(); });
+      var floorBox = buildChips('floorBox', SIM_FLOORS, function (i) { simState.floor = i; simState.lastCat = 'floor'; simState.style = null; simRender(); });
+      var fabricBox = buildChips('fabricBox', SIM_FABRICS, function (i) { simState.fabric = i; simState.lastCat = 'fabric'; simState.style = null; simRender(); });
+      var woodBox = buildChips('woodBox', SIM_WOODS, function (i) { simState.wood = i; simState.lastCat = 'wood'; simState.style = null; simRender(); });
+      var topBox = buildChips('topBox', SIM_TOPS, function (i) { simState.top = i; simState.lastCat = 'top'; simState.style = null; simRender(); });
+      var roomBtns = document.querySelectorAll('#simRooms button');
+      roomBtns.forEach(function (b) {
+        b.addEventListener('click', function () { simState.room = b.getAttribute('data-room'); simState.lastCat = 'wall'; simRender(); });
+      });
+      var styleBtns = document.querySelectorAll('#simStyles button');
+      styleBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var key = b.getAttribute('data-style');
+          var st = SIM_STYLES[key];
+          simState.style = key;
+          simState.wallmat = st.wallmat; simState.wall = st.wall; simState.floor = st.floor;
+          simState.fabric = st.fabric; simState.wood = st.wood; simState.top = st.top; simState.accent = st.accent;
+          simState.lastCat = 'wall';
+          simRender();
+        });
+      });
+      var lightBtns = document.querySelectorAll('#lightSeg button');
+      lightBtns.forEach(function (b) {
+        b.addEventListener('click', function () { simState.light = b.getAttribute('data-light'); simRender(); });
+      });
+
+      function simRender() {
+        var room = SIM_ROOMS[simState.room];
+        var wallColor = SIM_WALLCOLORS[simState.wall];
+        var wallMat = SIM_WALLMATS[simState.wallmat];
+        var floor = SIM_FLOORS[simState.floor];
+        var fabric = SIM_FABRICS[simState.fabric];
+        var wood = SIM_WOODS[simState.wood];
+        var top = SIM_TOPS[simState.top];
+        var accent = SIM_ACCENTS[simState.accent];
+        var style = simState.style ? SIM_STYLES[simState.style] : null;
+        var light = SIM_LIGHTS[simState.light];
+        if (simPhoto.getAttribute('src') !== room.img) {
+          simPhoto.src = room.img;
+          simPhoto.alt = room.alt;
+        }
+        simBadge.textContent = room.badge;
+        simStage.setAttribute('data-light', simState.light);
+        var variants = SIM_VARIANTS[simState.room] || {};
+        var selByCat = { wall: simState.wallmat, floor: simState.floor, fabric: simState.fabric, wood: simState.wood, top: simState.top };
+        var shownCat = null, shownSrc = null;
+        var catOrder = [simState.lastCat, 'wall', 'floor', 'fabric', 'wood', 'top'];
+        for (var ci = 0; ci < catOrder.length && !shownSrc; ci++) {
+          var cat = catOrder[ci];
+          if (cat !== shownCat && variants[cat] && variants[cat][selByCat[cat]]) { shownCat = cat; shownSrc = variants[cat][selByCat[cat]]; }
+        }
+        var realWall = shownCat === 'wall' ? shownSrc : null;
+        var realFloor = shownCat === 'floor' ? shownSrc : null;
+        var realFabric = shownCat === 'fabric' ? shownSrc : null;
+        var realWood = shownCat === 'wood' ? shownSrc : null;
+        var realTop = shownCat === 'top' ? shownSrc : null;
+        setSimVariant(shownSrc);
+        preloadVariants(simState.room);
+        fxLight.style.background = light.bg;
+        fxLight.style.opacity = String(light.op);
+        var filterStr = ((style ? style.filter : '') + ' ' + light.filter).trim();
+        document.querySelectorAll('.sim-layer').forEach(function (im) { im.style.filter = filterStr; });
+        roomBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-room') === simState.room); });
+        styleBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-style') === simState.style); });
+        lightBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-light') === simState.light); });
+        [[wallMatBox, variants.wall], [floorBox, variants.floor], [fabricBox, variants.fabric], [woodBox, variants.wood], [topBox, variants.top]].forEach(function (pair) {
+          if (!pair[0]) return;
+          Array.prototype.forEach.call(pair[0].children, function (b, i) {
+            var lbl = b.getAttribute('data-label') || b.textContent;
+            b.textContent = lbl + (pair[1] && pair[1][i] ? ' · foto asli' : '');
+          });
+        });
+        markActive(wallSwBox, simState.wall);
+        markActive(accentSwBox, simState.accent);
+        markActive(wallMatBox, simState.wallmat);
+        markActive(floorBox, simState.floor);
+        markActive(fabricBox, simState.fabric);
+        markActive(woodBox, simState.wood);
+        markActive(topBox, simState.top);
+        document.getElementById('wallMatName').textContent = wallMat.name + (realWall ? ' · ditampilkan sebagai foto asli' : '');
+        document.getElementById('wallName').textContent = wallColor.name;
+        document.getElementById('floorName').textContent = floor.name + (realFloor ? ' · ditampilkan sebagai foto asli' : '');
+        document.getElementById('fabricName').textContent = fabric.name + (realFabric ? ' · ditampilkan sebagai foto asli' : '');
+        document.getElementById('woodName').textContent = wood.name + (realWood ? ' · ditampilkan sebagai foto asli' : '');
+        document.getElementById('topName').textContent = top.name + (realTop ? ' · ditampilkan sebagai foto asli' : '');
+        document.getElementById('accentName').textContent = accent.name;
+        var gayaLabel = style ? style.label : 'Kustom';
+        simSummary.innerHTML = '<b>' + room.label + '</b> — gaya ' + gayaLabel +
+          '<br/>Dinding: ' + wallMat.name + ' · ' + wallColor.name + (realWall ? ' — tampil sebagai foto asli' : '') +
+          '<br/>Lantai: ' + floor.name + (realFloor ? ' — tampil sebagai foto asli' : '') +
+          '<br/>Pelapis sofa/furnitur: ' + fabric.name + (realFabric ? ' — tampil sebagai foto asli' : '') +
+          '<br/>Kayu &amp; kabinet: ' + wood.name + (realWood ? ' — tampil sebagai foto asli' : '') +
+          '<br/>Meja &amp; countertop: ' + top.name + (realTop ? ' — tampil sebagai foto asli' : '') +
+          '<br/>Aksen: ' + accent.name + ' · Pencahayaan: ' + light.label;
+        var pesan = 'Halo ARDSign Studio, saya mencoba Simulasi Ruangan di website dan suka kombinasi ini: ' +
+          'Ruangan: ' + room.label + ' (foto dasar: ' + room.badge + '); Gaya: ' + gayaLabel +
+          '; Finishing dinding: ' + wallMat.name + '; Warna dinding: ' + wallColor.name +
+          '; Lantai: ' + floor.name + '; Pelapis sofa/furnitur: ' + fabric.name +
+          '; Kayu & kabinet: ' + wood.name + '; Meja & countertop: ' + top.name +
+          '; Aksen: ' + accent.name + '; Pencahayaan: ' + light.label +
+          '. Boleh dibantu dibuatkan desain seperti ini?';
+        simWa.href = 'https://wa.me/6287808874544?text=' + encodeURIComponent(pesan);
+      }
+      simRender();
+    </script>
+  </body>
+</html>
